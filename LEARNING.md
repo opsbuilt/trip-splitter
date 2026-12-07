@@ -41,6 +41,16 @@ What I learned building my first web app: terms, decisions and commands.
 | Repository (repo) | A folder Git tracks, with full history kept in the hidden `.git` folder. |
 | Untracked file | A file in the repo that Git hasn't been told to record yet. |
 | Git author name | Name stamped on every commit; public in public repos. Different from the GitHub username. |
+| Staging area | The "ready to save" tray: `git add` puts changes in it, `git commit` seals them. |
+| Hash (commit ID) | A commit's unique fingerprint, e.g. `ba698ad`. Used to point at a version. |
+| HEAD | Git's "you are here" marker: the current branch and commit. |
+| Remote | An online copy of the repo that my local one syncs with. |
+| `origin` | The usual nickname for the main remote (my GitHub repo). |
+| Push | Upload my new commits to the remote. |
+| Git Credential Manager | Comes with Git; signs me in to GitHub through the browser and remembers it securely. |
+| OAuth sign-in code | One-time code in the sign-in return address (`127.0.0.1/?code=...`). Treat like a password: never share it. |
+| `127.0.0.1` | Means "this computer". |
+| CRLF / LF | Windows vs other systems' way of marking line endings. Git converts automatically; the warning is harmless. |
 
 ---
 
@@ -56,6 +66,9 @@ What I learned building my first web app: terms, decisions and commands.
 | 6 | Email on commits | Real email / GitHub no-reply | **No-reply** | Commit emails are public; keeps my real email away from spammers. |
 | 7 | Default branch name | master / main | **main** | GitHub's standard. |
 | 8 | Git author name (public on every commit) | Real name / username `opsbuilt` / real name + private repo | **`opsbuilt`** | Easy to become more public later, hard to undo. Can still link to my real name via GitHub profile display name, README or LinkedIn. |
+| 9 | Repo visibility | Private now / public now | **Private now, public later** | Nothing visible while learning; review contents before going public (before Phase 3, for free secret scanning). |
+| 10 | GitHub authentication | HTTPS + Git Credential Manager / SSH keys | **HTTPS + GCM** | Bundled with Git, browser sign-in with 2FA, no keys to manage. |
+| 11 | Create GitHub repo empty | With README/.gitignore/license / empty | **Empty** | Local history already exists; files created on GitHub would make the histories clash. |
 
 ---
 
@@ -77,6 +90,15 @@ What I learned building my first web app: terms, decisions and commands.
 | `git init` | Turns the current folder into a Git repository (creates hidden `.git` folder). |
 | `git status` | Git's dashboard: branch, changed and untracked files (read-only). |
 | `git config --global user.name` | Shows just the author name setting. |
+| `git add .` | Stages all changes in the current folder. |
+| `git commit -m "message"` | Saves staged changes as one version with a message. |
+| `git log --oneline` | Shows history, one commit per line. |
+| `git remote add origin <URL>` | Links the local repo to GitHub under the nickname `origin`. |
+| `git remote -v` | Lists remotes and their addresses. |
+| `git push -u origin main` | First upload of `main`; `-u` remembers the pairing. |
+| `git push` | Upload new commits (after the first `-u` push). |
+
+**Habits:** new terminal → `cd Projects\trip-splitter` first. Always `git status` before committing. Commit messages are short commands: "Add…", "Fix…", "Update…".
 
 ---
 

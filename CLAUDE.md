@@ -24,6 +24,7 @@ Trip cost splitter web app: friends enter who paid what during a trip (fuel, acc
 ## Tech choices so far
 - Tool installs via winget.
 - Project folder: `C:\Users\velik\Projects\trip-splitter` (outside OneDrive).
+- Git: author `opsbuilt`, GitHub no-reply email, default branch `main`, auth via HTTPS + Git Credential Manager.
 - App tech stack: not decided yet (Phase 1).
 
 ## Current status
@@ -36,7 +37,11 @@ Phase 0 progress:
 - [x] Opened in VS Code (`code .`)
 - [x] GitHub account `opsbuilt` with 2FA (authenticator app), recovery codes saved, email private
 - [x] Git identity: name "opsbuilt" (real name deliberately kept out of commits and project files), email = GitHub no-reply address; init.defaultBranch=main
-- [ ] Make the folder a Git repository (`git init`) and first commit
-- [ ] Create GitHub repo, connect (HTTPS + Git Credential Manager planned), push
+- [x] Git repository initialised; first commit `ba698ad`
+- [x] GitHub repo `opsbuilt/trip-splitter` (private), remote `origin` over HTTPS + Git Credential Manager; first push done
+- [ ] Phase 0 closing drill: commit + plain `git push` of the notes update
 
-Next step: `git init` + `git status` in the project folder.
+Repo: https://github.com/opsbuilt/trip-splitter (private; plan: review contents, then make public before Phase 3).
+Note: Claude's own shell may not find `git` until the app restarts (PATH was updated after it started); ask the user to run Git commands meanwhile.
+
+Next step: finish the Phase 0 drill, then start Phase 1 (scope the MVP).
