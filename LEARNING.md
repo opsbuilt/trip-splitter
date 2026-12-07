@@ -1,0 +1,87 @@
+# LEARNING.md — my learning log
+
+What I learned building my first web app: terms, decisions and commands.
+
+---
+
+## Glossary
+
+| Term | Plain meaning |
+|---|---|
+| Terminal | A window where you type instructions to the computer as text. |
+| PowerShell | Windows' command language used inside the terminal. |
+| Prompt | The line ending in `>` showing the terminal is ready, and which folder you're in. |
+| Command | One typed instruction, run with Enter. |
+| Home folder | My personal folder: `C:\Users\velik`. The terminal starts here. |
+| Directory | Another word for folder. |
+| Relative path | A path starting from the current folder (e.g. `Projects\trip-splitter`). |
+| Absolute path | A full path from the drive (e.g. `C:\Users\velik\Projects\trip-splitter`). |
+| Git | Tool that records every version of the project's files, so I can see history and undo. |
+| Node.js | Runs JavaScript outside the browser; used for project tools (tests, local preview). |
+| npm | Node Package Manager: downloads ready-made code libraries. Comes with Node.js. |
+| VS Code | Free code editor from Microsoft. |
+| Code editor | Notepad plus colour-coding, error hints, file browser, built-in terminal. |
+| winget | Windows' built-in package manager: installs software from a trusted catalogue with one command. |
+| Package manager | A tool that installs software/libraries from a trusted source. |
+| LTS | Long-Term Support: the stable version that gets security fixes for years. |
+| UAC | User Account Control: the Windows "Allow this app to make changes?" pop-up. |
+| PATH | Windows' list of folders where programs live. A terminal reads it only when it opens. |
+| Execution policy | Windows setting controlling whether PowerShell may run scripts. |
+| Script | A file containing a list of commands. |
+| `--version` | Standard flag: a tool prints its version. Used as an "is it installed?" check. |
+| OneDrive | Microsoft's cloud sync. Don't mix with Git folders (can corrupt files). |
+| 2FA | Two-factor authentication: a second proof of identity (e.g. code from a phone app). |
+| Recovery codes | One-time codes to get into GitHub if I lose my phone. Stored safely offline. |
+| GitHub | Website that stores Git projects online: backup, portfolio, and source for the live site. |
+| No-reply email | GitHub's private address (`...+opsbuilt@users.noreply.github.com`) used on commits instead of my real email. |
+| Commit | One saved version of the project with a message describing the change. |
+| Branch | A separate line of work in a project; the main line is `main`. |
+| `--global` | A Git setting that applies to all projects on this computer. |
+| `.` (dot) | Shorthand for "the folder I'm in right now". |
+| Repository (repo) | A folder Git tracks, with full history kept in the hidden `.git` folder. |
+| Untracked file | A file in the repo that Git hasn't been told to record yet. |
+| Git author name | Name stamped on every commit; public in public repos. Different from the GitHub username. |
+
+---
+
+## Decisions log
+
+| # | Decision | Options considered | Chosen | Why |
+|---|---|---|---|---|
+| 1 | How to install tools | winget / manual installers | **winget** | Built into Windows 11, official packages, repeatable, teaches the terminal, avoids fake download sites. |
+| 2 | Node.js version | LTS / Current | **LTS** | Stable and supported long-term. |
+| 3 | PowerShell script policy | RemoteSigned (user) / use `npm.cmd` / Unrestricted | **RemoteSigned, CurrentUser scope** | Microsoft's standard developer setting; only affects my user; reversible. Undo: `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Undefined` |
+| 4 | Project location | Documents / Desktop / `C:\Users\velik\Projects` | **`C:\Users\velik\Projects\trip-splitter`** | Outside OneDrive sync, which can conflict with Git. GitHub will be the backup. |
+| 5 | GitHub 2FA method | SMS / authenticator app | **Authenticator app** | More secure than SMS; recovery codes saved as backup. |
+| 6 | Email on commits | Real email / GitHub no-reply | **No-reply** | Commit emails are public; keeps my real email away from spammers. |
+| 7 | Default branch name | master / main | **main** | GitHub's standard. |
+| 8 | Git author name (public on every commit) | Real name / username `opsbuilt` / real name + private repo | **`opsbuilt`** | Easy to become more public later, hard to undo. Can still link to my real name via GitHub profile display name, README or LinkedIn. |
+
+---
+
+## Commands I've used
+
+| Command | What it does |
+|---|---|
+| `Get-Location` | Shows the folder the terminal is in. |
+| `git --version` / `node --version` / `npm --version` / `code --version` | Checks if a tool is installed and which version. |
+| `winget install --id <Id> -e --source winget` | Installs a program from Microsoft's catalogue (exact match only). |
+| `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned` | Lets local scripts (like npm) run for my user only. |
+| `mkdir <folder>` | Creates a folder (and any missing parent folders). |
+| `cd <folder>` | Moves the terminal into a folder. |
+| `code .` | Opens the current folder in VS Code. |
+| `git config --global user.name "..."` | Sets my author name on commits. |
+| `git config --global user.email "..."` | Sets my author email on commits (no-reply address). |
+| `git config --global init.defaultBranch main` | New projects start on branch `main`. |
+| `git config --global --list` | Shows all my global Git settings (read-only). |
+| `git init` | Turns the current folder into a Git repository (creates hidden `.git` folder). |
+| `git status` | Git's dashboard: branch, changed and untracked files (read-only). |
+| `git config --global user.name` | Shows just the author name setting. |
+
+---
+
+## Installed tools (Phase 0)
+
+- Git 2.56.1
+- Node.js v26.14.0 (LTS), npm 11.21.3
+- VS Code 1.149.0
