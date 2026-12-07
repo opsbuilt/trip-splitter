@@ -51,6 +51,18 @@ What I learned building my first web app: terms, decisions and commands.
 | OAuth sign-in code | One-time code in the sign-in return address (`127.0.0.1/?code=...`). Treat like a password: never share it. |
 | `127.0.0.1` | Means "this computer". |
 | CRLF / LF | Windows vs other systems' way of marking line endings. Git converts automatically; the warning is harmless. |
+| MVP | Minimum Viable Product: the smallest version that is actually useful. |
+| localStorage | Small storage inside each browser; data stays on that device only. |
+| HTML | Page structure and content (headings, buttons, inputs). |
+| CSS | Page look: colours, spacing, layout, phone adaptation. |
+| JavaScript (JS) | Page behaviour: calculations, reacting to clicks. |
+| Tech stack | The set of languages and tools a project is built with. |
+| Framework | A big ready-made toolkit on top of JS (e.g. React). |
+| Dependency | Someone else's code my project relies on; each is a small supply-chain risk. |
+| Build step | A tool that converts source code into final files before publishing. |
+| Static site | A website made only of files (HTML/CSS/JS), no server code. |
+| Test | A small script that checks the code gives the right answer. |
+| Code injection | Tricking an app into running typed-in text as code. Prevented by always treating input as text. |
 
 ---
 
@@ -69,6 +81,9 @@ What I learned building my first web app: terms, decisions and commands.
 | 9 | Repo visibility | Private now / public now | **Private now, public later** | Nothing visible while learning; review contents before going public (before Phase 3, for free secret scanning). |
 | 10 | GitHub authentication | HTTPS + Git Credential Manager / SSH keys | **HTTPS + GCM** | Bundled with Git, browser sign-in with 2FA, no keys to manage. |
 | 11 | Create GitHub repo empty | With README/.gitignore/license / empty | **Empty** | Local history already exists; files created on GitHub would make the histories clash. |
+| 12 | MVP requirements | 7 questions (see SCOPE.md) | **All recommended defaults** | Per-expense "shared by", equal split, one currency, one trip, copy-text summary, edit/delete, English. |
+| 13 | Tech stack | Plain HTML/CSS/JS / Vite / React | **Plain HTML + CSS + JS, `node --test` for tests** | No dependencies, no build step, fully understandable, minimal security upkeep. |
+| 14 | Money maths | Decimal euros / whole cents | **Whole cents** | Avoids computer rounding errors with decimals. |
 
 ---
 

@@ -13,8 +13,8 @@ Trip cost splitter web app: friends enter who paid what during a trip (fuel, acc
 - v1: no logins, no database, no backend. Persistence (if any) in the user's own browser.
 
 ## Roadmap
-- Phase 0: Setup on Windows (terminal, Git, Node.js, VS Code, GitHub + 2FA, connect Git to GitHub) ← **current**
-- Phase 1: Scope the MVP (features, out of scope, tech stack)
+- Phase 0: Setup on Windows (terminal, Git, Node.js, VS Code, GitHub + 2FA, connect Git to GitHub) ✅ done
+- Phase 1: Scope the MVP (features, out of scope, tech stack) ← **current**
 - Phase 2: Build in small increments (run locally, test desktop + phone size, commit, push; learn Git workflow)
 - Phase 3: Security & quality (.gitignore, secret scanning, Dependabot, audit, input handling, HTTPS, tests for settle-up maths, code review)
 - Phase 4: Legal basics for an EU free app (privacy policy/cookie notice, open-source license, flag pro advice)
@@ -25,7 +25,8 @@ Trip cost splitter web app: friends enter who paid what during a trip (fuel, acc
 - Tool installs via winget.
 - Project folder: `C:\Users\velik\Projects\trip-splitter` (outside OneDrive).
 - Git: author `opsbuilt`, GitHub no-reply email, default branch `main`, auth via HTTPS + Git Credential Manager.
-- App tech stack: not decided yet (Phase 1).
+- App tech stack: plain HTML + CSS + JavaScript (ES modules), no framework, no build step, no npm dependencies. localStorage for persistence. Tests with Node's built-in runner (`node --test`). Money in integer cents. Static site. Full scope in `SCOPE.md`.
+- Local preview tool: decide at start of Phase 2. Hosting: decide in Phase 5.
 
 ## Current status
 Phase 0 progress:
@@ -39,9 +40,15 @@ Phase 0 progress:
 - [x] Git identity: name "opsbuilt" (real name deliberately kept out of commits and project files), email = GitHub no-reply address; init.defaultBranch=main
 - [x] Git repository initialised; first commit `ba698ad`
 - [x] GitHub repo `opsbuilt/trip-splitter` (private), remote `origin` over HTTPS + Git Credential Manager; first push done
-- [ ] Phase 0 closing drill: commit + plain `git push` of the notes update
+- [x] Phase 0 closing drill: commit `1dfbf22` + plain `git push` — **Phase 0 COMPLETE (2026-12-07)**
 
 Repo: https://github.com/opsbuilt/trip-splitter (private; plan: review contents, then make public before Phase 3).
 Note: Claude's own shell may not find `git` until the app restarts (PATH was updated after it started); ask the user to run Git commands meanwhile.
 
-Next step: finish the Phase 0 drill, then start Phase 1 (scope the MVP).
+Phase 1 progress:
+- [x] Requirements: all 7 defaults accepted; test scenario = 5 people, fuel + food
+- [x] Stack chosen (option A, plain HTML/CSS/JS)
+- [x] SCOPE.md drafted
+- [ ] User reviews SCOPE.md, then commit + push → Phase 1 done
+
+Next step: user reviews SCOPE.md. User was unsure of commit vs push; it was explained (commit = local logbook entry, push = send to GitHub). Re-check it occasionally.
