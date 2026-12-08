@@ -54,9 +54,10 @@ Phase 1 progress:
 Phase 2 progress:
 - [x] Local preview: VS Code "Live Preview" (Microsoft), serves at http://127.0.0.1:3000; folder trusted in VS Code
 - [x] Increment 1: app skeleton (index.html, style.css, app.js, favicon.svg); tested desktop + iPhone SE in Chrome DevTools
-- [ ] Commit + push skeleton; next increment = People (introduce branches)
+- [x] Skeleton committed + pushed on main (`fbf01e9`)
+- [ ] Increment 2: People (add / rename / remove, validation) on branch `feature/people`. Code written: people.js (pure rules), app.js (page), styles. In memory only (storage is a later increment). Awaiting user test → commit → merge into main → push.
 - [ ] Features per SCOPE.md, one small increment at a time (Claude writes code and explains it; user runs, tests desktop + phone size, commits, pushes)
 
 Note: Claude can read the user's terminal in the app (tab 0), so the user doesn't always need to paste output.
 
-Next step: commit the skeleton, then People feature on a branch. User was unsure of commit vs push; it was explained (commit = local logbook entry, push = send to GitHub). Re-check it occasionally.
+Next step: user tests People feature, then first merge (teach `git switch main`, `git merge`, delete branch). User was unsure of commit vs push; it was explained (commit = local logbook entry, push = send to GitHub). Re-check it occasionally.

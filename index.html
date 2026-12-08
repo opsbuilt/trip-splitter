@@ -18,7 +18,17 @@
   <main>
     <section aria-labelledby="people-heading">
       <h2 id="people-heading">People</h2>
-      <p class="placeholder">Coming next: add the people on the trip.</p>
+      <form id="person-form" novalidate>
+        <label for="person-name">Name</label>
+        <div class="row">
+          <input id="person-name" name="name" type="text" maxlength="30"
+                 autocomplete="off" placeholder="e.g. Ana">
+          <button type="submit">Add</button>
+        </div>
+      </form>
+      <p id="person-error" class="error" role="alert"></p>
+      <p id="people-empty" class="placeholder">No one added yet.</p>
+      <ul id="people-list" class="people-list"></ul>
     </section>
 
     <section aria-labelledby="expenses-heading">
@@ -34,7 +44,6 @@
 
   <footer>
     <p>Your data stays in this browser. Nothing is sent anywhere.</p>
-    <p id="status" class="status"></p>
   </footer>
 </body>
 </html>

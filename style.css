@@ -9,6 +9,7 @@
   --muted: #5b6370;
   --accent: #0b6e4f;
   --border: #dde1e6;
+  --danger: #b42318;
   --radius: 10px;
 }
 
@@ -73,8 +74,99 @@ footer {
   color: var(--muted);
 }
 
-.status {
-  margin: 0;
+/* Forms and buttons */
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0; /* lets the field shrink on narrow phones */
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+}
+
+input[type="text"]:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button {
+  font: inherit;
+  min-height: 44px; /* comfortable tap target on phones */
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+
+button.danger {
+  background: #fff;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.error {
+  margin: 0.5rem 0 0;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.error:empty {
+  display: none;
+}
+
+/* People list */
+.people-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.people-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.people-list li > form {
+  flex: 1;
+}
+
+.person-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere; /* long names wrap instead of pushing buttons off-screen */
+}
+
+#people-empty {
+  margin-top: 0.75rem;
 }
 
 /* Wider screens (tablets and computers) */

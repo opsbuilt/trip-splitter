@@ -78,6 +78,15 @@ What I learned building my first web app: terms, decisions and commands.
 | 404 | Web code for "file not found". |
 | U / M in VS Code | Untracked (new) / Modified since last commit. `main*` = uncommitted changes. |
 
+| Branch | A separate line of work. `main` = production line (always works); `feature/...` = trial line. |
+| Merge | Bring a branch's commits into another branch (e.g. feature → main). |
+| Module | A JS file that shares functions with other files (`export` / `import`). |
+| Function | A named, reusable set of instructions: data in → result out. |
+| Validation | Checking input against rules before accepting it (e.g. no empty or duplicate names). |
+| `textContent` | Puts text on the page as plain text, never as code: our code-injection protection. |
+
+**Code layout:** rules (pure logic, testable) live in their own file, e.g. `people.js`; `app.js` only connects them to the page.
+
 **Test habit after every change:** desktop view → phone view (iPhone SE) → Console has no red errors.
 
 ---
@@ -129,6 +138,9 @@ What I learned building my first web app: terms, decisions and commands.
 | `git remote -v` | Lists remotes and their addresses. |
 | `git push -u origin main` | First upload of `main`; `-u` remembers the pairing. |
 | `git push` | Upload new commits (after the first `-u` push). |
+| `git switch -c feature/people` | Create a new branch and move onto it. |
+| `git branch` | List branches; `*` marks the current one. |
+| Ctrl+Shift+R (browser) | Hard reload: fetch fresh copies of all files. |
 
 **Habits:** new terminal → `cd Projects\trip-splitter` first. Always `git status` before committing. Commit messages are short commands: "Add…", "Fix…", "Update…".
 
