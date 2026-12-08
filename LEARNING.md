@@ -89,7 +89,12 @@ What I learned building my first web app: terms, decisions and commands.
 | Dropdown (`select`) | A pick-one list, used for "Paid by". |
 | Checkbox | A tick box, used for "Shared by". |
 
-**Code layout:** rules (pure logic, testable) live in their own files: `people.js`, `expenses.js`, `money.js`. `app.js` only connects them to the page.
+| Automated test | A script that runs code with known inputs and checks the known right answer, like a calibration check. |
+| `package.json` | The project's ID card for Node/npm: name, settings and named commands (scripts). We have no dependencies in it. |
+| Stress test | Running many random cases to catch problems no one thought to write by hand (we use 500 random trips). |
+| Merge commit | What Git creates when both branches got new commits; a fast-forward isn't possible then. |
+
+**Code layout:** rules (pure logic, testable) live in their own files: `people.js`, `expenses.js`, `money.js`, `settle.js`. `app.js` only connects them to the page. Tests live in `tests/`.
 
 **Test habit after every change:** desktop view → phone view (iPhone SE) → Console has no red errors.
 
@@ -113,6 +118,7 @@ What I learned building my first web app: terms, decisions and commands.
 | 12 | MVP requirements | 7 questions (see SCOPE.md) | **All recommended defaults** | Per-expense "shared by", equal split, one currency, one trip, copy-text summary, edit/delete, English. |
 | 13 | Tech stack | Plain HTML/CSS/JS / Vite / React | **Plain HTML + CSS + JS, `node --test` for tests** | No dependencies, no build step, fully understandable, minimal security upkeep. |
 | 14 | Money maths | Decimal euros / whole cents | **Whole cents** | Avoids computer rounding errors with decimals. |
+| 16 | Leftover cents in uneven splits | First ticked person / payer / random | **One extra cent each to the first people in list order** | Predictable, testable, always adds up exactly. |
 | 15 | Local preview tool | Live Preview (Microsoft) / Live Server (community) / `npx serve` | **Live Preview (Microsoft)** | Verified publisher, no npm dependency, nothing added to the project. |
 
 ---
@@ -148,6 +154,7 @@ What I learned building my first web app: terms, decisions and commands.
 | `git switch main` | Move to the main branch. |
 | `git merge feature/people` | Bring the branch's commits into the current branch. |
 | `git branch -d feature/people` | Safe delete of a finished branch (refuses if work is unmerged). |
+| `npm test` | Runs all automated tests (defined in package.json as `node --test`). |
 
 **Feature workflow:** `git switch -c feature/x` → build → test → `git add .` → `git commit` → `git switch main` → `git merge feature/x` → `git push` → `git branch -d feature/x`.
 

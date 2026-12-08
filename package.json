@@ -1,0 +1,9 @@
+{
+  "name": "trip-splitter",
+  "private": true,
+  "description": "Split trip costs with friends and see who pays whom.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
