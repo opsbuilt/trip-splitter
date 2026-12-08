@@ -169,6 +169,132 @@ button:focus-visible {
   margin-top: 0.75rem;
 }
 
+/* Expense form */
+.field {
+  margin: 0 0 0.75rem;
+}
+
+.field input[type="text"],
+.field select {
+  width: 100%;
+}
+
+select {
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+}
+
+select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 columns on phones */
+  gap: 0 0.75rem;
+}
+
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px; /* comfortable tap target */
+  margin: 0;
+  font-weight: normal;
+  overflow-wrap: anywhere;
+}
+
+label.check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  accent-color: var(--accent);
+}
+
+/* Expense list */
+.expenses-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.expenses-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.expenses-list li.editing {
+  background: #eef7f3;
+  margin: 0 -0.5rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  border-radius: 8px;
+}
+
+.expense-details {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.expense-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+
+.expense-desc {
+  overflow-wrap: anywhere;
+}
+
+.expense-amount {
+  white-space: nowrap;
+}
+
+.expense-meta {
+  font-size: 0.875rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.expense-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.total {
+  margin: 0.75rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--text);
+  font-weight: 700;
+  text-align: right;
+}
+
+.total:empty {
+  display: none;
+}
+
 /* Wider screens (tablets and computers) */
 @media (min-width: 640px) {
   header {
@@ -181,5 +307,9 @@ button:focus-visible {
 
   section {
     padding: 1.5rem;
+  }
+
+  .checks {
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 columns on wider screens */
   }
 }

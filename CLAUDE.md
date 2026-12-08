@@ -55,9 +55,12 @@ Phase 2 progress:
 - [x] Local preview: VS Code "Live Preview" (Microsoft), serves at http://127.0.0.1:3000; folder trusted in VS Code
 - [x] Increment 1: app skeleton (index.html, style.css, app.js, favicon.svg); tested desktop + iPhone SE in Chrome DevTools
 - [x] Skeleton committed + pushed on main (`fbf01e9`)
-- [ ] Increment 2: People (add / rename / remove, validation) on branch `feature/people`. Code written: people.js (pure rules), app.js (page), styles. In memory only (storage is a later increment). Awaiting user test → commit → merge into main → push.
+- [x] Increment 2: People (add / rename / remove, validation): 11 manual checks passed; merged to main + pushed (`15285f0`). In memory only (storage is a later increment).
+- [ ] Increment 3: Expenses (branch `feature/expenses`): money.js (parse "64.50"/"64,50"/"€120" → cents, format), expenses.js (validate/add/update/delete/total), form + list + trip total in app.js. Smoke-tested by Claude (rules + browser run, phone width). Awaiting user test → commit → merge → push.
+- Remaining after that: settle-up maths, results + copy summary, localStorage + New trip.
+- Feature workflow: branch → code → test → commit on branch → switch main → merge → push → `git branch -d`. User once skipped the commit step; give commands one or two at a time with expected output, and verify with `git status`/`git log` before moving on.
 - [ ] Features per SCOPE.md, one small increment at a time (Claude writes code and explains it; user runs, tests desktop + phone size, commits, pushes)
 
 Note: Claude can read the user's terminal in the app (tab 0), so the user doesn't always need to paste output.
 
-Next step: user tests People feature, then first merge (teach `git switch main`, `git merge`, delete branch). User was unsure of commit vs push; it was explained (commit = local logbook entry, push = send to GitHub). Re-check it occasionally.
+Next step: user tests Expenses, then commit/merge. After that: settle-up maths (balances + transfers) with `node --test` tests. User was unsure of commit vs push; it was explained (commit = local logbook entry, push = send to GitHub). Re-check it occasionally.

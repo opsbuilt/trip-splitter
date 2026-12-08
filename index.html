@@ -33,7 +33,33 @@
 
     <section aria-labelledby="expenses-heading">
       <h2 id="expenses-heading">Expenses</h2>
-      <p class="placeholder">Coming soon: record who paid what.</p>
+      <p id="expenses-need-people" class="placeholder">Add people first, then record expenses here.</p>
+      <form id="expense-form" novalidate hidden>
+        <div class="field">
+          <label for="expense-desc">Description</label>
+          <input id="expense-desc" type="text" maxlength="50" autocomplete="off" placeholder="e.g. Fuel">
+        </div>
+        <div class="field">
+          <label for="expense-amount">Amount (€)</label>
+          <input id="expense-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 64.50">
+        </div>
+        <div class="field">
+          <label for="expense-paid-by">Paid by</label>
+          <select id="expense-paid-by"></select>
+        </div>
+        <fieldset class="field">
+          <legend>Shared by</legend>
+          <div id="expense-shared-by" class="checks"></div>
+        </fieldset>
+        <div class="row">
+          <button type="submit" id="expense-submit">Add expense</button>
+          <button type="button" id="expense-cancel" class="secondary" hidden>Cancel</button>
+        </div>
+      </form>
+      <p id="expense-error" class="error" role="alert"></p>
+      <p id="expenses-empty" class="placeholder" hidden>No expenses yet.</p>
+      <ul id="expenses-list" class="expenses-list"></ul>
+      <p id="expenses-total" class="total"></p>
     </section>
 
     <section aria-labelledby="results-heading">

@@ -1,80 +1,105 @@
-// app.js: connects the page to the rules in people.js.
-// It reads what the user types, updates the data, and redraws the list.
+// app.js: connects the page to the rules in people.js, expenses.js and money.js.
+// It reads what the user types, updates the data, and redraws the page.
 
 import { addPerson, renamePerson, removePerson, MAX_NAME_LENGTH } from "./people.js";
+import { addExpense, updateExpense, deleteExpense, totalCents } from "./expenses.js";
+import { formatCents, centsToInput } from "./money.js";
 
 // All app data lives here. (Saving it in the browser comes in a later step,
 // so for now a page reload starts empty.)
 const state = {
   people: [], // [{ id, name }]
-  expenses: [], // filled in by the Expenses step
+  expenses: [], // [{ id, description, amountCents, paidBy, sharedBy }]
 };
 
-let editingId = null; // id of the person being renamed, or null
+let editingPersonId = null; // person being renamed, or null
+let editingExpenseId = null; // expense being edited, or null
 
-// Grab the page elements we work with (by their id in index.html).
-const addForm = document.getElementById("person-form");
-const nameInput = document.getElementById("person-name");
-const errorBox = document.getElementById("person-error");
-const list = document.getElementById("people-list");
-const emptyMessage = document.getElementById("people-empty");
+const $ = (id) => document.getElementById(id);
 
-function showError(message) {
-  errorBox.textContent = message ?? "";
+// ---------- Small helpers ----------
+
+// Create a page element. Text always goes in via textContent:
+// it's shown as plain text, never run as code (code-injection protection).
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
 }
 
-// "Add" button (or Enter in the name field)
-addForm.addEventListener("submit", (event) => {
+function makeButton(label, kind, onClick) {
+  const button = el("button", kind, label);
+  button.type = "button";
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+function nameOf(personId) {
+  return state.people.find((p) => p.id === personId)?.name ?? "?";
+}
+
+// Redraw everything from the data. Simple and hard to get wrong.
+function render() {
+  renderPeople();
+  renderExpenseForm();
+  renderExpenses();
+}
+
+// ======================================================================
+// PEOPLE
+// ======================================================================
+
+const personForm = $("person-form");
+const personInput = $("person-name");
+const personError = $("person-error");
+const peopleList = $("people-list");
+const peopleEmpty = $("people-empty");
+
+function showPersonError(message) {
+  personError.textContent = message ?? "";
+}
+
+personForm.addEventListener("submit", (event) => {
   event.preventDefault(); // stop the browser's default: reloading the page
-  const result = addPerson(state.people, nameInput.value, crypto.randomUUID());
-  showError(result.error);
-  if (result.error) {
-    return;
-  }
+  const result = addPerson(state.people, personInput.value, crypto.randomUUID());
+  showPersonError(result.error);
+  if (result.error) return;
   state.people = result.people;
-  nameInput.value = "";
-  nameInput.focus();
+  personInput.value = "";
+  personInput.focus();
   render();
 });
 
-// Redraw the whole list from the data. Simple and hard to get wrong.
-function render() {
-  list.replaceChildren();
-  emptyMessage.hidden = state.people.length > 0;
+function renderPeople() {
+  peopleList.replaceChildren();
+  peopleEmpty.hidden = state.people.length > 0;
   for (const person of state.people) {
-    list.append(person.id === editingId ? editRow(person) : viewRow(person));
+    peopleList.append(person.id === editingPersonId ? personEditRow(person) : personViewRow(person));
   }
 }
 
-// A normal row: name + Rename + Remove
-function viewRow(person) {
-  const li = document.createElement("li");
-
-  const name = document.createElement("span");
-  name.className = "person-name";
-  // textContent shows the name as plain text, never as code.
-  // This is the protection against code injection.
-  name.textContent = person.name;
+function personViewRow(person) {
+  const li = el("li");
+  const name = el("span", "person-name", person.name);
 
   const renameButton = makeButton("Rename", "secondary", () => {
-    editingId = person.id;
-    showError(null);
+    editingPersonId = person.id;
+    showPersonError(null);
     render();
-    list.querySelector("input")?.focus();
+    peopleList.querySelector("input")?.focus();
   });
   renameButton.setAttribute("aria-label", `Rename ${person.name}`);
 
   const removeButton = makeButton("Remove", "danger", () => {
     const result = removePerson(state.people, person.id, state.expenses);
     if (result.error) {
-      showError(result.error);
+      showPersonError(result.error);
       return;
     }
-    if (!confirm(`Remove ${person.name}?`)) {
-      return;
-    }
+    if (!confirm(`Remove ${person.name}?`)) return;
     state.people = result.people;
-    showError(null);
+    showPersonError(null);
     render();
   });
   removeButton.setAttribute("aria-label", `Remove ${person.name}`);
@@ -83,39 +108,31 @@ function viewRow(person) {
   return li;
 }
 
-// A row being renamed: text field + Save + Cancel
-function editRow(person) {
-  const li = document.createElement("li");
-  const editForm = document.createElement("form");
-  editForm.className = "row";
+function personEditRow(person) {
+  const li = el("li");
+  const editForm = el("form", "row");
 
-  const field = document.createElement("input");
+  const field = el("input");
   field.type = "text";
   field.value = person.name;
   field.maxLength = MAX_NAME_LENGTH;
   field.autocomplete = "off";
   field.setAttribute("aria-label", `New name for ${person.name}`);
   field.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      stopEditing();
-    }
+    if (event.key === "Escape") stopEditingPerson();
   });
 
-  const saveButton = document.createElement("button");
+  const saveButton = el("button", "", "Save");
   saveButton.type = "submit";
-  saveButton.textContent = "Save";
-
-  const cancelButton = makeButton("Cancel", "secondary", stopEditing);
+  const cancelButton = makeButton("Cancel", "secondary", stopEditingPerson);
 
   editForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const result = renamePerson(state.people, person.id, field.value);
-    showError(result.error);
-    if (result.error) {
-      return;
-    }
+    showPersonError(result.error);
+    if (result.error) return;
     state.people = result.people;
-    stopEditing();
+    stopEditingPerson();
   });
 
   editForm.append(field, saveButton, cancelButton);
@@ -123,19 +140,178 @@ function editRow(person) {
   return li;
 }
 
-function stopEditing() {
-  editingId = null;
-  showError(null);
+function stopEditingPerson() {
+  editingPersonId = null;
+  showPersonError(null);
   render();
 }
 
-function makeButton(label, kind, onClick) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = kind;
-  button.textContent = label;
-  button.addEventListener("click", onClick);
-  return button;
+// ======================================================================
+// EXPENSES
+// ======================================================================
+
+const expenseForm = $("expense-form");
+const descInput = $("expense-desc");
+const amountInput = $("expense-amount");
+const paidBySelect = $("expense-paid-by");
+const sharedByBox = $("expense-shared-by");
+const expenseSubmit = $("expense-submit");
+const expenseCancel = $("expense-cancel");
+const expenseError = $("expense-error");
+const expensesNeedPeople = $("expenses-need-people");
+const expensesEmpty = $("expenses-empty");
+const expensesList = $("expenses-list");
+const expensesTotal = $("expenses-total");
+
+function showExpenseError(message) {
+  expenseError.textContent = message ?? "";
+}
+
+// Rebuild the "Paid by" dropdown and "Shared by" tick boxes from the people list,
+// keeping whatever the user had already chosen.
+function renderExpenseForm() {
+  const hasPeople = state.people.length > 0;
+  expenseForm.hidden = !hasPeople;
+  expensesNeedPeople.hidden = hasPeople;
+
+  const chosen = paidBySelect.value;
+  paidBySelect.replaceChildren(
+    ...state.people.map((p) => {
+      const option = el("option", "", p.name);
+      option.value = p.id;
+      return option;
+    })
+  );
+  if (state.people.some((p) => p.id === chosen)) paidBySelect.value = chosen;
+
+  // Remember earlier ticks; people not seen before start ticked.
+  const previous = new Map(
+    [...sharedByBox.querySelectorAll("input")].map((box) => [box.value, box.checked])
+  );
+  sharedByBox.replaceChildren(
+    ...state.people.map((p) => {
+      const label = el("label", "check");
+      const box = el("input");
+      box.type = "checkbox";
+      box.value = p.id;
+      box.checked = previous.get(p.id) ?? true;
+      label.append(box, p.name); // a plain string here is added as text, not code
+      return label;
+    })
+  );
+}
+
+function readExpenseForm() {
+  return {
+    description: descInput.value,
+    amount: amountInput.value,
+    paidBy: paidBySelect.value,
+    sharedBy: [...sharedByBox.querySelectorAll("input:checked")].map((box) => box.value),
+  };
+}
+
+function setAllTicks(ids) {
+  for (const box of sharedByBox.querySelectorAll("input")) {
+    box.checked = ids === "all" || ids.includes(box.value);
+  }
+}
+
+expenseForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const input = readExpenseForm();
+  const result = editingExpenseId
+    ? updateExpense(state.expenses, editingExpenseId, input, state.people)
+    : addExpense(state.expenses, input, state.people, crypto.randomUUID());
+  showExpenseError(result.error);
+  if (result.error) return;
+  state.expenses = result.expenses;
+  resetExpenseForm();
+  render();
+  descInput.focus();
+});
+
+expenseCancel.addEventListener("click", () => {
+  resetExpenseForm();
+  render();
+});
+
+expenseForm.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && editingExpenseId) {
+    resetExpenseForm();
+    render();
+  }
+});
+
+// Back to "add a new expense" mode. "Paid by" is kept: handy when one
+// person paid for several things in a row.
+function resetExpenseForm() {
+  editingExpenseId = null;
+  descInput.value = "";
+  amountInput.value = "";
+  setAllTicks("all");
+  expenseSubmit.textContent = "Add expense";
+  expenseCancel.hidden = true;
+  showExpenseError(null);
+}
+
+function startEditingExpense(expense) {
+  editingExpenseId = expense.id;
+  descInput.value = expense.description;
+  amountInput.value = centsToInput(expense.amountCents);
+  paidBySelect.value = expense.paidBy;
+  setAllTicks(expense.sharedBy);
+  expenseSubmit.textContent = "Save changes";
+  expenseCancel.hidden = false;
+  showExpenseError(null);
+  render();
+  expenseForm.scrollIntoView({ behavior: "smooth", block: "start" });
+  descInput.focus({ preventScroll: true });
+}
+
+function renderExpenses() {
+  expensesList.replaceChildren();
+  expensesEmpty.hidden = state.expenses.length > 0 || state.people.length === 0;
+  for (const expense of state.expenses) {
+    expensesList.append(expenseRow(expense));
+  }
+  expensesTotal.textContent =
+    state.expenses.length > 0 ? `Trip total: ${formatCents(totalCents(state.expenses))}` : "";
+}
+
+function sharedText(expense) {
+  if (expense.sharedBy.length === state.people.length) {
+    return `shared by everyone (${expense.sharedBy.length})`;
+  }
+  return `shared by ${expense.sharedBy.map(nameOf).join(", ")}`;
+}
+
+function expenseRow(expense) {
+  const li = el("li", expense.id === editingExpenseId ? "editing" : "");
+
+  const details = el("div", "expense-details");
+  const top = el("div", "expense-top");
+  top.append(
+    el("span", "expense-desc", expense.description),
+    el("span", "expense-amount", formatCents(expense.amountCents))
+  );
+  const meta = el("div", "expense-meta", `Paid by ${nameOf(expense.paidBy)} · ${sharedText(expense)}`);
+  details.append(top, meta);
+
+  const actions = el("div", "expense-actions");
+  const editButton = makeButton("Edit", "secondary", () => startEditingExpense(expense));
+  editButton.setAttribute("aria-label", `Edit ${expense.description}`);
+  const deleteButton = makeButton("Delete", "danger", () => {
+    const question = `Delete "${expense.description}" (${formatCents(expense.amountCents)})?`;
+    if (!confirm(question)) return;
+    state.expenses = deleteExpense(state.expenses, expense.id);
+    if (editingExpenseId === expense.id) resetExpenseForm();
+    render();
+  });
+  deleteButton.setAttribute("aria-label", `Delete ${expense.description}`);
+  actions.append(editButton, deleteButton);
+
+  li.append(details, actions);
+  return li;
 }
 
 render();

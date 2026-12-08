@@ -85,7 +85,11 @@ What I learned building my first web app: terms, decisions and commands.
 | Validation | Checking input against rules before accepting it (e.g. no empty or duplicate names). |
 | `textContent` | Puts text on the page as plain text, never as code: our code-injection protection. |
 
-**Code layout:** rules (pure logic, testable) live in their own file, e.g. `people.js`; `app.js` only connects them to the page.
+| ID (in data) | A unique code for each person/expense. Expenses store people by ID, so renaming a person updates every expense automatically. |
+| Dropdown (`select`) | A pick-one list, used for "Paid by". |
+| Checkbox | A tick box, used for "Shared by". |
+
+**Code layout:** rules (pure logic, testable) live in their own files: `people.js`, `expenses.js`, `money.js`. `app.js` only connects them to the page.
 
 **Test habit after every change:** desktop view → phone view (iPhone SE) → Console has no red errors.
 
@@ -141,6 +145,16 @@ What I learned building my first web app: terms, decisions and commands.
 | `git switch -c feature/people` | Create a new branch and move onto it. |
 | `git branch` | List branches; `*` marks the current one. |
 | Ctrl+Shift+R (browser) | Hard reload: fetch fresh copies of all files. |
+| `git switch main` | Move to the main branch. |
+| `git merge feature/people` | Bring the branch's commits into the current branch. |
+| `git branch -d feature/people` | Safe delete of a finished branch (refuses if work is unmerged). |
+
+**Feature workflow:** `git switch -c feature/x` → build → test → `git add .` → `git commit` → `git switch main` → `git merge feature/x` → `git push` → `git branch -d feature/x`.
+
+**Lessons learned:**
+- Uncommitted changes travel with you when you switch branches. Work only belongs to a branch once it's committed.
+- Read each command's output before running the next. A missing confirmation (no `[branch id] message` after a commit) is the warning sign.
+- "Fast-forward" = main had nothing new, so Git just moved main forward to the branch's latest commit.
 
 **Habits:** new terminal → `cd Projects\trip-splitter` first. Always `git status` before committing. Commit messages are short commands: "Add…", "Fix…", "Update…".
 
