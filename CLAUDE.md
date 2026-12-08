@@ -14,8 +14,8 @@ Trip cost splitter web app: friends enter who paid what during a trip (fuel, acc
 
 ## Roadmap
 - Phase 0: Setup on Windows (terminal, Git, Node.js, VS Code, GitHub + 2FA, connect Git to GitHub) ✅ done
-- Phase 1: Scope the MVP (features, out of scope, tech stack) ← **current**
-- Phase 2: Build in small increments (run locally, test desktop + phone size, commit, push; learn Git workflow)
+- Phase 1: Scope the MVP (features, out of scope, tech stack) ✅ done
+- Phase 2: Build in small increments (run locally, test desktop + phone size, commit, push; learn Git workflow) ← **current**
 - Phase 3: Security & quality (.gitignore, secret scanning, Dependabot, audit, input handling, HTTPS, tests for settle-up maths, code review)
 - Phase 4: Legal basics for an EU free app (privacy policy/cookie notice, open-source license, flag pro advice)
 - Phase 5: Publish (free host connected to GitHub, auto-deploy on push, optional custom domain)
@@ -49,6 +49,14 @@ Phase 1 progress:
 - [x] Requirements: all 7 defaults accepted; test scenario = 5 people, fuel + food
 - [x] Stack chosen (option A, plain HTML/CSS/JS)
 - [x] SCOPE.md drafted
-- [ ] User reviews SCOPE.md, then commit + push → Phase 1 done
+- [x] SCOPE.md approved as is; committed + pushed (`6234229`) — **Phase 1 COMPLETE (2026-12-07)**
 
-Next step: user reviews SCOPE.md. User was unsure of commit vs push; it was explained (commit = local logbook entry, push = send to GitHub). Re-check it occasionally.
+Phase 2 progress:
+- [x] Local preview: VS Code "Live Preview" (Microsoft), serves at http://127.0.0.1:3000; folder trusted in VS Code
+- [x] Increment 1: app skeleton (index.html, style.css, app.js, favicon.svg); tested desktop + iPhone SE in Chrome DevTools
+- [ ] Commit + push skeleton; next increment = People (introduce branches)
+- [ ] Features per SCOPE.md, one small increment at a time (Claude writes code and explains it; user runs, tests desktop + phone size, commits, pushes)
+
+Note: Claude can read the user's terminal in the app (tab 0), so the user doesn't always need to paste output.
+
+Next step: commit the skeleton, then People feature on a branch. User was unsure of commit vs push; it was explained (commit = local logbook entry, push = send to GitHub). Re-check it occasionally.

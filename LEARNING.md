@@ -63,6 +63,22 @@ What I learned building my first web app: terms, decisions and commands.
 | Static site | A website made only of files (HTML/CSS/JS), no server code. |
 | Test | A small script that checks the code gives the right answer. |
 | Code injection | Tricking an app into running typed-in text as code. Prevented by always treating input as text. |
+| Local server | Small program on my computer that serves the app's files to the browser like a real website. |
+| localhost | My own computer's address as seen by the browser (same as `127.0.0.1`). |
+| Extension | An add-on that gives VS Code new features. Install only from verified publishers. |
+| Markdown (`.md`) | Simple text format where symbols like `#` and `|` become formatting. Preview in VS Code: Ctrl+Shift+V. |
+| Restricted Mode | VS Code's safe mode for untrusted folders: some features and extensions are switched off. |
+| `index.html` | The app's front page; browsers open this file first. |
+| `style.css` / `app.js` | The app's look / behaviour, linked from index.html. |
+| Port | A numbered "door" on a computer so several programs can serve things side by side (Live Preview uses 3000). |
+| DevTools | Browser panel for inspecting and testing pages. Open with F12. |
+| Device toolbar | DevTools phone simulator. Toggle with Ctrl+Shift+M. Test at iPhone SE (375 px). |
+| Console | DevTools tab where the browser logs errors: the app's incident log. |
+| Favicon | The little icon on the browser tab. |
+| 404 | Web code for "file not found". |
+| U / M in VS Code | Untracked (new) / Modified since last commit. `main*` = uncommitted changes. |
+
+**Test habit after every change:** desktop view → phone view (iPhone SE) → Console has no red errors.
 
 ---
 
@@ -84,6 +100,7 @@ What I learned building my first web app: terms, decisions and commands.
 | 12 | MVP requirements | 7 questions (see SCOPE.md) | **All recommended defaults** | Per-expense "shared by", equal split, one currency, one trip, copy-text summary, edit/delete, English. |
 | 13 | Tech stack | Plain HTML/CSS/JS / Vite / React | **Plain HTML + CSS + JS, `node --test` for tests** | No dependencies, no build step, fully understandable, minimal security upkeep. |
 | 14 | Money maths | Decimal euros / whole cents | **Whole cents** | Avoids computer rounding errors with decimals. |
+| 15 | Local preview tool | Live Preview (Microsoft) / Live Server (community) / `npx serve` | **Live Preview (Microsoft)** | Verified publisher, no npm dependency, nothing added to the project. |
 
 ---
 
