@@ -9,37 +9,37 @@
 ## In scope for v1
 
 ### People
-- [ ] Add a person (name)
-- [ ] Rename a person
-- [ ] Remove a person (blocked, with a clear message, while they are part of any expense)
+- [x] Add a person (name)
+- [x] Rename a person
+- [x] Remove a person (blocked, with a clear message, while they are part of any expense)
 
 ### Expenses
-- [ ] Add an expense: description (e.g. "Fuel"), amount, who paid, who shared it
-- [ ] "Shared by": a tick box per person, **everyone ticked by default**
-- [ ] Split **equally** among the people who shared it
-- [ ] Edit an expense
-- [ ] Delete an expense (with "Are you sure?")
-- [ ] List of all expenses with totals
+- [x] Add an expense: description (e.g. "Fuel"), amount, who paid, who shared it
+- [x] "Shared by": a tick box per person, **everyone ticked by default**
+- [x] Split **equally** among the people who shared it
+- [x] Edit an expense
+- [x] Delete an expense (with "Are you sure?")
+- [x] List of all expenses with totals
 
 ### Results
-- [ ] **Balance per person:** total paid minus their fair share. Positive = is owed money, negative = owes money
-- [ ] **Settle-up transfers:** "X pays Y €Z", at most (number of people − 1) transfers
-- [ ] **Copy summary** button: plain text of balances and transfers, ready to paste into WhatsApp
+- [x] **Balance per person:** total paid minus their fair share. Positive = is owed money, negative = owes money
+- [x] **Settle-up transfers:** "X pays Y €Z", at most (number of people − 1) transfers
+- [x] **Copy summary** button: plain text of balances and transfers, ready to paste into WhatsApp
 
 ### Trip
-- [ ] One trip at a time, one currency (default €)
-- [ ] Trip name (optional)
-- [ ] Data saved automatically in this browser (localStorage). Nothing is sent anywhere
-- [ ] "New trip" button: clears everything (with "Are you sure?")
+- [x] One trip at a time, one currency (default €)
+- [x] Trip name (optional)
+- [x] Data saved automatically in this browser (localStorage). Nothing is sent anywhere
+- [x] "New trip" button: clears everything (with "Are you sure?")
 
 ### Quality requirements
-- [ ] Works on phones (from 360 px wide) and on computers; phone-first layout
-- [ ] Money is calculated in whole **cents**, not decimal euros (avoids rounding errors like 0.1 + 0.2 = 0.30000000000000004)
-- [ ] Leftover cents from uneven splits are assigned consistently, so the totals always balance to exactly €0.00
-- [ ] Input checks: amount > 0 with at most 2 decimals; names not empty, not duplicated, max 30 characters
-- [ ] User-entered text is always shown as text, never run as code (protects against code injection)
-- [ ] Usable with a keyboard; readable contrast; labelled inputs
-- [ ] English only
+- [x] Works on phones (from 360 px wide) and on computers; phone-first layout
+- [x] Money is calculated in whole **cents**, not decimal euros (avoids rounding errors like 0.1 + 0.2 = 0.30000000000000004)
+- [x] Leftover cents from uneven splits are assigned consistently, so the totals always balance to exactly €0.00
+- [x] Input checks: amount > 0 with at most 2 decimals; names not empty, not duplicated, max 30 characters
+- [x] User-entered text is always shown as text, never run as code (protects against code injection)
+- [x] Usable with a keyboard; readable contrast; labelled inputs
+- [x] English only
 
 ---
 
