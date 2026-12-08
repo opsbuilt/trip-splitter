@@ -3,7 +3,9 @@
 
 import { addPerson, renamePerson, removePerson, MAX_NAME_LENGTH } from "./people.js";
 import { addExpense, updateExpense, deleteExpense, totalCents } from "./expenses.js";
-import { formatCents, centsToInput } from "./money.js";
+import { formatCents, formatSignedCents, centsToInput } from "./money.js";
+import { calculateBalances, settleUp } from "./settle.js";
+import { buildSummary } from "./summary.js";
 
 // All app data lives here. (Saving it in the browser comes in a later step,
 // so for now a page reload starts empty.)
@@ -44,6 +46,7 @@ function render() {
   renderPeople();
   renderExpenseForm();
   renderExpenses();
+  renderResults();
 }
 
 // ======================================================================
@@ -313,5 +316,86 @@ function expenseRow(expense) {
   li.append(details, actions);
   return li;
 }
+
+// ======================================================================
+// RESULTS (balances, transfers, copy summary)
+// ======================================================================
+
+const resultsEmpty = $("results-empty");
+const resultsBox = $("results");
+const transfersList = $("transfers-list");
+const settledMessage = $("settled-message");
+const balancesBody = $("balances-body");
+const copyButton = $("copy-summary");
+const copyStatus = $("copy-status");
+const copyFallback = $("copy-fallback");
+
+// The latest results, so the Copy button uses exactly what's on screen.
+let latest = { balances: [], transfers: [] };
+
+function renderResults() {
+  const hasResults = state.people.length > 0 && state.expenses.length > 0;
+  resultsEmpty.hidden = hasResults;
+  resultsBox.hidden = !hasResults;
+  copyFallback.hidden = true;
+  copyStatus.textContent = "";
+  if (!hasResults) return;
+
+  const balances = calculateBalances(state.people, state.expenses);
+  const transfers = settleUp(balances);
+  latest = { balances, transfers };
+
+  // Transfers: "Tina pays Marko €75.60"
+  transfersList.replaceChildren(
+    ...transfers.map((t) => {
+      const li = el("li");
+      li.append(
+        el("strong", "", nameOf(t.from)),
+        " pays ",
+        el("strong", "", nameOf(t.to)),
+        " ",
+        el("span", "transfer-amount", formatCents(t.amountCents))
+      );
+      return li;
+    })
+  );
+  settledMessage.hidden = transfers.length > 0;
+
+  // Balance table, one row per person
+  balancesBody.replaceChildren(
+    ...balances.map((b) => {
+      const tr = el("tr");
+      const tone = b.balanceCents > 0 ? "positive" : b.balanceCents < 0 ? "negative" : "";
+      tr.append(
+        el("th", "", b.name),
+        el("td", "num", formatCents(b.paidCents)),
+        el("td", "num", formatCents(b.shareCents)),
+        el("td", `num ${tone}`, formatSignedCents(b.balanceCents))
+      );
+      tr.firstChild.scope = "row";
+      return tr;
+    })
+  );
+}
+
+copyButton.addEventListener("click", async () => {
+  const text = buildSummary({
+    people: state.people,
+    expenses: state.expenses,
+    balances: latest.balances,
+    transfers: latest.transfers,
+  });
+  try {
+    await navigator.clipboard.writeText(text);
+    copyFallback.hidden = true;
+    copyStatus.textContent = "Copied. Paste it into WhatsApp, email or anywhere.";
+  } catch {
+    // Some browsers block automatic copying. Show the text so it can be copied by hand.
+    copyFallback.value = text;
+    copyFallback.hidden = false;
+    copyFallback.select();
+    copyStatus.textContent = "Couldn't copy automatically. Select the text below and copy it.";
+  }
+});
 
 render();

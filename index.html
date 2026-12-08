@@ -64,7 +64,35 @@
 
     <section aria-labelledby="results-heading">
       <h2 id="results-heading">Settle up</h2>
-      <p class="placeholder">Coming soon: balances and transfers.</p>
+      <p id="results-empty" class="placeholder">Add people and expenses to see who owes whom.</p>
+      <div id="results" hidden>
+        <h3>Transfers</h3>
+        <p id="settled-message" class="placeholder" hidden>Everyone is settled up. No transfers needed.</p>
+        <ol id="transfers-list" class="transfers"></ol>
+
+        <h3>Balances</h3>
+        <div class="table-wrap">
+          <table class="balances">
+            <thead>
+              <tr>
+                <th scope="col">Person</th>
+                <th scope="col" class="num">Paid</th>
+                <th scope="col" class="num">Share</th>
+                <th scope="col" class="num">Balance</th>
+              </tr>
+            </thead>
+            <tbody id="balances-body"></tbody>
+          </table>
+        </div>
+        <p class="legend">Balance: <span class="positive">+ gets money back</span> · <span class="negative">− owes money</span></p>
+
+        <div class="row">
+          <button type="button" id="copy-summary">Copy summary</button>
+        </div>
+        <p id="copy-status" class="copy-status" role="status"></p>
+        <textarea id="copy-fallback" class="copy-fallback" readonly hidden
+                  aria-label="Summary text to copy" rows="12"></textarea>
+      </div>
     </section>
   </main>
 

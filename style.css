@@ -295,6 +295,98 @@ label.check input {
   display: none;
 }
 
+/* Results */
+h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+#results > h3:first-child {
+  margin-top: 0;
+}
+
+.transfers {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.transfers li {
+  padding: 0.35rem 0;
+}
+
+.transfer-amount {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.table-wrap {
+  overflow-x: auto; /* very narrow screens: scroll the table, not the page */
+}
+
+.balances {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.balances th,
+.balances td {
+  padding: 0.4rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.balances thead th {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.balances tbody th {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.num {
+  text-align: right !important;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums; /* digits line up in columns */
+}
+
+.positive {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.negative {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.legend {
+  margin: 0.5rem 0 1rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.copy-status {
+  margin: 0.5rem 0 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.copy-status:empty {
+  display: none;
+}
+
+.copy-fallback {
+  width: 100%;
+  margin-top: 0.5rem;
+  font: 0.875rem/1.4 ui-monospace, Consolas, monospace;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
 /* Wider screens (tablets and computers) */
 @media (min-width: 640px) {
   header {

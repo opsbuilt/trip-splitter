@@ -93,6 +93,9 @@ What I learned building my first web app: terms, decisions and commands.
 | `package.json` | The project's ID card for Node/npm: name, settings and named commands (scripts). We have no dependencies in it. |
 | Stress test | Running many random cases to catch problems no one thought to write by hand (we use 500 random trips). |
 | Merge commit | What Git creates when both branches got new commits; a fast-forward isn't possible then. |
+| Off-by-one bug | A classic error where a count or limit is wrong by exactly one (e.g. `<=` instead of `<`). |
+| Clipboard | The computer's copy/paste memory. The browser only allows writing to it on secure pages (https or localhost). |
+| Fallback | Plan B when the normal way fails (e.g. show the text to copy by hand if automatic copy is blocked). |
 
 **Code layout:** rules (pure logic, testable) live in their own files: `people.js`, `expenses.js`, `money.js`, `settle.js`. `app.js` only connects them to the page. Tests live in `tests/`.
 
@@ -155,6 +158,10 @@ What I learned building my first web app: terms, decisions and commands.
 | `git merge feature/people` | Bring the branch's commits into the current branch. |
 | `git branch -d feature/people` | Safe delete of a finished branch (refuses if work is unmerged). |
 | `npm test` | Runs all automated tests (defined in package.json as `node --test`). |
+| `git diff` | Shows exact uncommitted changes (red `-` old, green `+` new). Read-only. Press `q` to exit. |
+| `git restore <file>` | ⚠️ Discards uncommitted changes to a file, back to the last commit. Irreversible for those changes. |
+
+**One terminal tab:** run all commands in the same tab so it's clear what ran where.
 
 **Feature workflow:** `git switch -c feature/x` → build → test → `git add .` → `git commit` → `git switch main` → `git merge feature/x` → `git push` → `git branch -d feature/x`.
 

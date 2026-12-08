@@ -41,6 +41,11 @@ export function formatCents(cents) {
   return `${sign}€${euros}.${rest}`;
 }
 
+// For balances: 310 -> "+€3.10", -2240 -> "-€22.40", 0 -> "€0.00"
+export function formatSignedCents(cents) {
+  return cents > 0 ? `+${formatCents(cents)}` : formatCents(cents);
+}
+
 // 6450 -> "64.50" (for putting an amount back into the form when editing)
 export function centsToInput(cents) {
   return formatCents(cents).replace("€", "");

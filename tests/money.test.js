@@ -2,7 +2,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseAmount, formatCents, centsToInput } from "../money.js";
+import { parseAmount, formatCents, formatSignedCents, centsToInput } from "../money.js";
 
 test("parseAmount: accepted formats become whole cents", () => {
   const cases = {
@@ -34,6 +34,12 @@ test("formatCents: shows euros with 2 decimals", () => {
   assert.equal(formatCents(5), "€0.05");
   assert.equal(formatCents(0), "€0.00");
   assert.equal(formatCents(-4200), "-€42.00");
+});
+
+test("formatSignedCents: plus sign only for positive balances", () => {
+  assert.equal(formatSignedCents(310), "+€3.10");
+  assert.equal(formatSignedCents(-2240), "-€22.40");
+  assert.equal(formatSignedCents(0), "€0.00");
 });
 
 test("centsToInput: amount back into the form without the € sign", () => {
