@@ -96,8 +96,12 @@ What I learned building my first web app: terms, decisions and commands.
 | Off-by-one bug | A classic error where a count or limit is wrong by exactly one (e.g. `<=` instead of `<`). |
 | Clipboard | The computer's copy/paste memory. The browser only allows writing to it on secure pages (https or localhost). |
 | Fallback | Plan B when the normal way fails (e.g. show the text to copy by hand if automatic copy is blocked). |
+| JSON | A standard text format for data, e.g. `{"name":"Ana"}`. localStorage only stores text, so the trip is saved as JSON. |
+| Data version | A number saved with the data (`version: 1`) so a future app version knows what format it's reading. |
+| Validate on load | Saved data is checked against the same rules as the forms before use, because it could be damaged or edited by hand. |
+| Per browser, per device | localStorage belongs to one browser on one device: phone and laptop have separate trips; clearing browser data deletes it. |
 
-**Code layout:** rules (pure logic, testable) live in their own files: `people.js`, `expenses.js`, `money.js`, `settle.js`. `app.js` only connects them to the page. Tests live in `tests/`.
+**Code layout:** rules (pure logic, testable) live in their own files: `people.js`, `expenses.js`, `money.js`, `settle.js`, `summary.js`, `storage.js`. `app.js` only connects them to the page. Tests live in `tests/`.
 
 **Test habit after every change:** desktop view → phone view (iPhone SE) → Console has no red errors.
 

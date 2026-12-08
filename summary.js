@@ -4,12 +4,13 @@
 import { formatCents } from "./money.js";
 import { totalCents } from "./expenses.js";
 
-export function buildSummary({ people, expenses, balances, transfers }) {
+export function buildSummary({ tripName = "", people, expenses, balances, transfers }) {
   const nameOf = (id) => people.find((p) => p.id === id)?.name ?? "?";
   const count = expenses.length;
+  const title = tripName.trim();
 
   const lines = [
-    "Trip Splitter summary",
+    title ? `Trip Splitter summary: ${title}` : "Trip Splitter summary",
     `Total spent: ${formatCents(totalCents(expenses))} (${count} ${count === 1 ? "expense" : "expenses"})`,
     "",
     "Balances:",

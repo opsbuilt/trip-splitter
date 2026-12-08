@@ -1,18 +1,37 @@
-// app.js: connects the page to the rules in people.js, expenses.js and money.js.
-// It reads what the user types, updates the data, and redraws the page.
+// app.js: connects the page to the rules in people.js, expenses.js, money.js,
+// settle.js, summary.js and storage.js.
+// It reads what the user types, updates the data, saves it, and redraws the page.
 
 import { addPerson, renamePerson, removePerson, MAX_NAME_LENGTH } from "./people.js";
 import { addExpense, updateExpense, deleteExpense, totalCents } from "./expenses.js";
 import { formatCents, formatSignedCents, centsToInput } from "./money.js";
 import { calculateBalances, settleUp } from "./settle.js";
 import { buildSummary } from "./summary.js";
+import { loadTrip, saveTrip, clearTrip, emptyTrip, MAX_TRIP_NAME_LENGTH } from "./storage.js";
 
-// All app data lives here. (Saving it in the browser comes in a later step,
-// so for now a page reload starts empty.)
-const state = {
-  people: [], // [{ id, name }]
-  expenses: [], // [{ id, description, amountCents, paidBy, sharedBy }]
-};
+// The browser's storage. Some browsers block it (e.g. strict privacy settings);
+// then we use a stand-in that can't save, and tell the user.
+function getStorage() {
+  try {
+    return window.localStorage;
+  } catch {
+    return {
+      getItem: () => null,
+      setItem: () => {
+        throw new Error("Storage unavailable");
+      },
+      removeItem: () => {},
+    };
+  }
+}
+const storage = getStorage();
+
+// All app data lives here, starting from whatever was saved last time.
+//   tripName: ""
+//   people:   [{ id, name }]
+//   expenses: [{ id, description, amountCents, paidBy, sharedBy }]
+const loaded = loadTrip(storage);
+const state = loaded.trip;
 
 let editingPersonId = null; // person being renamed, or null
 let editingExpenseId = null; // expense being edited, or null
@@ -41,8 +60,10 @@ function nameOf(personId) {
   return state.people.find((p) => p.id === personId)?.name ?? "?";
 }
 
-// Redraw everything from the data. Simple and hard to get wrong.
+// Save, then redraw everything from the data. Every change goes through here,
+// so nothing can be changed without being saved.
 function render() {
+  save();
   renderPeople();
   renderExpenseForm();
   renderExpenses();
@@ -380,6 +401,7 @@ function renderResults() {
 
 copyButton.addEventListener("click", async () => {
   const text = buildSummary({
+    tripName: state.tripName,
     people: state.people,
     expenses: state.expenses,
     balances: latest.balances,
@@ -396,6 +418,56 @@ copyButton.addEventListener("click", async () => {
     copyFallback.select();
     copyStatus.textContent = "Couldn't copy automatically. Select the text below and copy it.";
   }
+});
+
+// ======================================================================
+// TRIP NAME, SAVING, NEW TRIP
+// ======================================================================
+
+const tripNameInput = $("trip-name");
+const storageStatus = $("storage-status");
+const newTripButton = $("new-trip");
+
+tripNameInput.maxLength = MAX_TRIP_NAME_LENGTH;
+tripNameInput.value = state.tripName;
+tripNameInput.addEventListener("input", () => {
+  state.tripName = tripNameInput.value.slice(0, MAX_TRIP_NAME_LENGTH);
+  save();
+});
+
+let saveFailed = false;
+
+function save() {
+  const ok = saveTrip(storage, state);
+  if (!ok && !saveFailed) {
+    storageStatus.textContent =
+      "Warning: this browser won't let the app save (private mode or blocked storage?). " +
+      "Your trip will be lost when you close this page. Use Copy summary to keep a record.";
+  }
+  saveFailed = !ok;
+}
+
+if (loaded.problem === "unreadable") {
+  storageStatus.textContent = "The saved trip couldn't be read, so a new trip was started.";
+}
+
+newTripButton.addEventListener("click", () => {
+  const question =
+    "Start a new trip?\n\n" +
+    "This permanently deletes all people and expenses saved in this browser. " +
+    "Tip: use Copy summary first if you want to keep a record.";
+  if (!confirm(question)) return;
+
+  clearTrip(storage);
+  Object.assign(state, emptyTrip());
+  editingPersonId = null;
+  tripNameInput.value = "";
+  personInput.value = "";
+  showPersonError(null);
+  resetExpenseForm();
+  storageStatus.textContent = saveFailed ? storageStatus.textContent : "";
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
 render();

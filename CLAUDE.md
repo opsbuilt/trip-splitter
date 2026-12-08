@@ -58,7 +58,9 @@ Phase 2 progress:
 - [x] Increment 2: People (add / rename / remove, validation): 11 manual checks passed; merged to main + pushed (`15285f0`). In memory only (storage is a later increment).
 - [x] Increment 3: Expenses: money.js (parse "64.50"/"64,50"/"€120" → cents, format), expenses.js, form + list + trip total. 14 manual checks passed; merged + pushed (`f62a49b`).
 - [ ] Increment 4: settle-up maths (branch `feature/settle-up`): settle.js (splitEvenly, calculateBalances, settleUp greedy), package.json (`"type": "module"`, `npm test` = `node --test`, no deps), tests/settle.test.js + tests/money.test.js: 17 tests pass incl. hand-calculated SCOPE trip and 500 random trips. No UI yet (that's increment 5). Merged + pushed (`cb1265c`). Break/restore drill offered; user moved on (unclear if done). Teach `git restore` again when a real need arises.
-- [ ] Increment 5: Results (branch `feature/results`): Settle up card shows transfers, balance table (+ green / − red), Copy summary (clipboard, with textarea fallback). summary.js + formatSignedCents; 21 tests pass. Claude verified in browser with SCOPE trip at 375 px (no overflow, no console errors). Awaiting user test → commit → merge.
+- [x] Increment 5: Results: transfers, balance table (+ green / − red), Copy summary (clipboard + textarea fallback). Merged + pushed (`6f05dd3`).
+- [ ] Increment 6: Storage (branch `feature/storage`): storage.js (localStorage key `trip-splitter`, JSON with `version: 1`, strict validation on load, `unreadable`/`unavailable` handling), trip name field (max 60, in summary first line), New trip button (confirm, clears storage), save warning if storage blocked. render() saves on every change. 29 tests pass. Claude verified in browser: survives reload, New trip clears, damaged data → notice + fresh start. Awaiting user test → commit → merge → Phase 2 done.
+- Git commands: give ONE command per message with expected output (user previously replied "done" without running multi-command lists). Verify state with git afterwards.
 - User tends to scatter commands across several terminal tabs; asked to use one tab. Always verify repo state with git before moving on.
 - Remaining after that: settle-up maths, results + copy summary, localStorage + New trip.
 - Feature workflow: branch → code → test → commit on branch → switch main → merge → push → `git branch -d`. User once skipped the commit step; give commands one or two at a time with expected output, and verify with `git status`/`git log` before moving on.
@@ -66,4 +68,4 @@ Phase 2 progress:
 
 Note: Claude can read the user's terminal in the app (tab 0), so the user doesn't always need to paste output.
 
-Next step: user tests Results, commit + merge. Then increment 6: localStorage persistence + "New trip" reset + optional trip name. Then Phase 2 is done. User was unsure of commit vs push; it was explained (commit = local logbook entry, push = send to GitHub). Re-check it occasionally.
+Next step: user tests Storage, commit + merge (one command per message). Then Phase 2 done check against SCOPE.md, then Phase 3 (security & quality; make repo public first after a content review). User was unsure of commit vs push; it was explained (commit = local logbook entry, push = send to GitHub). Re-check it occasionally.

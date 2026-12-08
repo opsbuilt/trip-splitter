@@ -13,6 +13,10 @@
   <header>
     <h1>Trip Splitter</h1>
     <p class="tagline">Who paid what, and who owes whom.</p>
+    <div class="trip-name">
+      <label for="trip-name">Trip name <span class="optional">(optional)</span></label>
+      <input id="trip-name" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Bled weekend">
+    </div>
   </header>
 
   <main>
@@ -97,7 +101,9 @@
   </main>
 
   <footer>
-    <p>Your data stays in this browser. Nothing is sent anywhere.</p>
+    <p>Your trip is saved automatically in this browser, on this device only. Nothing is sent anywhere.</p>
+    <p id="storage-status" class="storage-status" role="status"></p>
+    <button type="button" id="new-trip" class="danger">New trip</button>
   </footer>
 </body>
 </html>

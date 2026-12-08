@@ -61,6 +61,14 @@ test("summary when everyone is already even", () => {
   assert.match(text, /Everyone is settled up\. No transfers needed\.$/);
 });
 
+test("summary includes the trip name when there is one", () => {
+  const people = ["A", "B"].map(person);
+  const expenses = [expense(500, "A", ["A", "B"])];
+  const balances = calculateBalances(people, expenses);
+  const text = buildSummary({ tripName: "  Bled weekend ", people, expenses, balances, transfers: settleUp(balances) });
+  assert.match(text, /^Trip Splitter summary: Bled weekend\n/);
+});
+
 test("summary says '1 expense', not '1 expenses'", () => {
   const people = ["A", "B"].map(person);
   assert.match(summaryFor(people, [expense(500, "A", ["A", "B"])]), /\(1 expense\)/);

@@ -378,6 +378,33 @@ h3 {
   display: none;
 }
 
+/* Trip name, saving, New trip */
+.trip-name {
+  margin-bottom: 1rem;
+}
+
+.trip-name input[type="text"] {
+  width: 100%;
+}
+
+.optional {
+  font-weight: normal;
+  color: var(--muted);
+}
+
+.storage-status {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.storage-status:empty {
+  display: none;
+}
+
+#new-trip {
+  margin-top: 0.5rem;
+}
+
 .copy-fallback {
   width: 100%;
   margin-top: 0.5rem;
