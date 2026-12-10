@@ -35,6 +35,10 @@ What I learned building my first web app: terms, decisions and commands.
 | GDPR | EU law on handling personal data (anything identifying a person: names, emails, IP addresses). |
 | ePrivacy ("cookie law") | EU rule: storing/reading info on a device needs consent, unless strictly necessary for a service the user asked for. |
 | IP address | A device's numeric internet address; every website visit reveals it to the host. Counts as personal data. |
+| Host | A company whose computers serve your website files to visitors, 24/7. |
+| Deploy / auto-deploy | Putting a version live. Auto-deploy: the host publishes every push by itself. |
+| HTTP header | Short instruction a server sends along with a page; some security rules only work as headers. |
+| Clickjacking | Another site showing your app hidden inside its page to trick clicks. Blocked by `frame-ancestors`. |
 | README | The repo's front page: what the project is, how to run it, license. GitHub shows it under the file list. |
 | Open-source license | Legal text saying what others may do with your code. Without one: "all rights reserved". |
 | MIT License | Short permissive license: anyone may use/copy/change the code if they keep the copyright notice; no warranty. |
@@ -152,6 +156,7 @@ What I learned building my first web app: terms, decisions and commands.
 | 14 | Money maths | Decimal euros / whole cents | **Whole cents** | Avoids computer rounding errors with decimals. |
 | 15 | Local preview tool | Live Preview (Microsoft) / Live Server (community) / `npx serve` | **Live Preview (Microsoft)** | Verified publisher, no npm dependency, nothing added to the project. |
 | 16 | Leftover cents in uneven splits | First ticked person / payer / random | **One extra cent each to the first people in list order** | Predictable, testable, always adds up exactly. |
+| 21 | Host (Phase 5) | Cloudflare Pages / GitHub Pages / Netlify | **Cloudflare** (set up as a Worker with static assets, Cloudflare's newer equivalent of Pages) | Free, no traffic limits, HTTPS, auto-deploy from GitHub, supports custom headers (`_headers` file) so frame-ancestors (clickjacking protection) can be set. GitHub Pages has no custom headers; Netlify free plan can pause the site. |
 | 20 | License (Phase 4) | MIT / Apache 2.0 / EUPL or GPL | **MIT**, "Copyright (c) 2026 opsbuilt" | Simplest and most common; one page; includes no-warranty clause; fits learning/portfolio project. Handle, not real name. |
 | 19 | Privacy & cookies (Phase 4) | No banner + short notice / nothing / cookie banner | **No banner + short privacy notice** (footer section + PRIVACY.md) | localStorage is strictly necessary for the service the user asked for, so no consent needed; no tracking. The notice covers grey areas (host IP logs, friends' names). Not legal advice. |
 | 18 | Code review findings | Fix / accept / backlog each | **Fixed:** backup of unreadable data, two-tab sync, noscript. **Accepted:** HTTPS needed for IDs and clipboard (host provides it). **Backlog:** in-page confirm dialogs, aria-describedby, thousands separators. | Fix what can lose data; accept what's covered elsewhere; postpone polish. |

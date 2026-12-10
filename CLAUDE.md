@@ -17,8 +17,8 @@ Trip cost splitter web app: friends enter who paid what during a trip (fuel, acc
 - Phase 1: Scope the MVP (features, out of scope, tech stack) ✅ done
 - Phase 2: Build in small increments (run locally, test desktop + phone size, commit, push; learn Git workflow) ✅ done
 - Phase 3: Security & quality ✅ done (HTTPS + frame-ancestors header carried to Phase 5)
-- Phase 4: Legal basics for an EU free app (privacy policy/cookie notice, open-source license, flag pro advice) ← **current**
-- Phase 5: Publish (free host connected to GitHub, auto-deploy on push, optional custom domain)
+- Phase 4: Legal basics ✅ done (open question: controller name in privacy notice)
+- Phase 5: Publish (free host connected to GitHub, auto-deploy on push, optional custom domain) ← **current**
 - Phase 6: After launch (feedback, fixes, safe updates, monitoring, backups, optional PWA)
 
 ## Tech choices so far
@@ -91,6 +91,14 @@ Phase 4 progress:
 - [x] License: MIT, "Copyright (c) 2026 opsbuilt". LICENSE file + `"license": "MIT"` in package.json (uncommitted).
 - [x] README.md drafted (uncommitted; live link placeholder "[link added at launch]" for Phase 5). Example names switched to English (Alex, Ben, Max, Nora, Tom; "Beach weekend").
 - [x] List of points to check with a professional: in LEARNING.md ("Legal" section). Open question #1: handle vs real name as GDPR "controller" in the privacy notice (medium). User to decide whether to ask a professional / data-protection authority.
-- [ ] Commit Phase 4 on a branch (`docs/legal`), merge, push → Phase 4 done check.
+- [x] `docs/legal` merged + pushed (`69e835f`); GitHub detects MIT License. CodeQL for `bc21605` passed. **Phase 4 COMPLETE (2026-12-10)** (branch deleted; open question #1 left to user).
 
-Next step: Phase 4 step 1, privacy and cookies.
+Phase 5 progress:
+- [x] Host chosen: Cloudflare (decision #21). Dashboard created a **Worker with static assets** (not Pages): kept, same features. Project `trip-splitter`, linked to opsbuilt/trip-splitter, auto-deploy from main. Account subdomain `opsbuilt.workers.dev` (no real name). Expected URL: https://trip-splitter.opsbuilt.workers.dev
+- [x] Cloudflare account created by user, 2FA on (2026-12-10)
+- [x] Connected (GitHub app "Cloudflare Workers and Pages", only this repo). **LIVE: https://trip-splitter.opsbuilt.workers.dev** (2026-12-10). Claude checked: HTTPS, test trip gives the 4 expected transfers, saving works, console clean. Whole repo is served (notes, tests): accepted, all public anyway. Preview URLs toggle also on (harmless).
+- [ ] Security headers (frame-ancestors), check HTTPS
+- [ ] Fill placeholders: host in PRIVACY.md, live link in README
+- [ ] Test live site on phone + desktop
+
+Next step: Phase 5 step 1, choose host.

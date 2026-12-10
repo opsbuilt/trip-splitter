@@ -1,0 +1,17 @@
+# Security headers, sent by Cloudflare with every file of the site.
+# (Lines starting with # are comments. "/*" means "every page and file".)
+#
+# Content-Security-Policy: only this site's own files may load; no inline or outside
+#   scripts; frame-ancestors 'none' = no other site may show this app inside its page
+#   (clickjacking protection, which can't be set in the page's own meta tag).
+# X-Frame-Options: the older way of saying the same "don't embed me", for old browsers.
+# X-Content-Type-Options: browsers must not guess file types (blocks a trick attack).
+# Referrer-Policy: when someone clicks a link out of the app, don't tell the other site where they came from.
+# Permissions-Policy: the app never uses camera, microphone or location; block them.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
