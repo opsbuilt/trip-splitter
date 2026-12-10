@@ -378,6 +378,16 @@ h3 {
   display: none;
 }
 
+/* Shown only when JavaScript is off */
+.noscript {
+  margin: 0;
+  padding: 1rem;
+  background: var(--danger);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
 /* Trip name, saving, New trip */
 .trip-name {
   margin-bottom: 1rem;

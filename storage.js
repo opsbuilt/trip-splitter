@@ -12,6 +12,7 @@ import { MAX_DESCRIPTION_LENGTH } from "./expenses.js";
 import { MAX_CENTS } from "./money.js";
 
 export const STORAGE_KEY = "trip-splitter";
+export const BACKUP_KEY = "trip-splitter-backup"; // unreadable data is copied here, never just deleted
 export const DATA_VERSION = 1;
 export const MAX_TRIP_NAME_LENGTH = 60;
 
@@ -91,7 +92,9 @@ export function isValidTrip(data) {
 
 // Returns { trip, problem }:
 //   problem = null          -> fine (saved trip, or nothing saved yet)
-//   problem = "unreadable"  -> something was saved but it's damaged; starting fresh
+//   problem = "unreadable"  -> something was saved but it's damaged (or from a newer
+//                              app version); a copy was kept under BACKUP_KEY
+//                              (backedUp = true if that worked), then starting fresh
 //   problem = "unavailable" -> the browser won't let us use storage (e.g. blocked)
 export function loadTrip(storage) {
   let text;
@@ -104,7 +107,18 @@ export function loadTrip(storage) {
     return { trip: emptyTrip(), problem: null };
   }
   const trip = deserialize(text);
-  return trip ? { trip, problem: null } : { trip: emptyTrip(), problem: "unreadable" };
+  if (trip) {
+    return { trip, problem: null };
+  }
+  // Keep a copy before the app's next save overwrites it, so it can be recovered.
+  let backedUp = false;
+  try {
+    storage.setItem(BACKUP_KEY, text);
+    backedUp = true;
+  } catch {
+    // Storage full or blocked: nothing more we can do.
+  }
+  return { trip: emptyTrip(), problem: "unreadable", backedUp };
 }
 
 // Returns true if saved, false if the browser refused (full, blocked, private mode...).

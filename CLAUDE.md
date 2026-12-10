@@ -72,8 +72,18 @@ Phase 3 progress:
 - [x] Pre-publication review: no secrets, no real name/email anywhere in history. Decision A: tidy then go public. Home-folder paths replaced with `~`, working notes made neutral. Old commits still contain the Windows username in paths (accepted: low sensitivity).
 - [x] Tidy-up pushed (`5e41ff0`); repo is now **public** (2026-12-10).
 - [x] GitHub security: secret scanning + push protection, Dependabot alerts + security updates (+ malware alerts), private vulnerability reporting, CodeQL default setup (first run started 2026-12-10; check result). AI Scan / agentic autofix left off (paid credits).
-- [ ] .gitignore + .gitattributes (`* text=auto eol=lf`) on branch `chore/safety-files`: written, awaiting commit/merge
-- [ ] npm audit (needs a lockfile: `npm install` creates package-lock.json with zero deps)
-- [ ] Content Security Policy, final code review
+- [x] .gitignore + .gitattributes (`* text=auto eol=lf`): merged + pushed (`71839e1`). CodeQL: first scans succeeded, 0 alerts.
+- [x] npm audit: 0 vulnerabilities (package-lock.json created, zero deps; uncommitted, on branch `chore/hardening`)
+- [x] CSP meta tag in index.html (on `chore/hardening`): verified in browser, app works, injected inline script blocked. `frame-ancestors` can't be set via meta: add as a host header in Phase 5.
+- [x] Code review: user chose to fix 1, 2, 3 (done on `chore/hardening`, 31 tests pass, verified in browser: backup kept, two tabs stay in sync, noscript present). 4 accepted, 5 + 6 backlog.
+- [ ] Commit + merge `chore/hardening` (package-lock.json, CSP, fixes) → Phase 3 done check.
+
+Review findings (2026-12-10):
+1. FIXED: unreadable saved data is copied to `trip-splitter-backup` before starting fresh.
+2. FIXED: `storage` event listener keeps tabs in sync (render() = save + draw; storage event = draw only).
+3. FIXED: `<noscript>` message.
+4. Accept: `crypto.randomUUID` and clipboard need HTTPS/localhost (Phase 5 host gives HTTPS).
+5. Accept: `confirm()` dialogs may be blocked in some in-app browsers. Backlog.
+6. Backlog: errors not linked to inputs via aria-describedby; no thousands separator in amounts.
 
 Next step: commit the tidy-up on main, push, then make the repo public.

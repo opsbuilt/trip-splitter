@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- Content Security Policy: the browser may only load this site's own files,
+       never run inline or outside scripts, and never send form data anywhere. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trip Splitter</title>
   <meta name="description" content="Split trip costs with friends and see who pays whom.">
@@ -10,6 +14,9 @@
   <script type="module" src="app.js"></script>
 </head>
 <body>
+  <noscript>
+    <p class="noscript">Trip Splitter needs JavaScript. Please turn it on in your browser settings and reload the page.</p>
+  </noscript>
   <header>
     <h1>Trip Splitter</h1>
     <p class="tagline">Who paid what, and who owes whom.</p>

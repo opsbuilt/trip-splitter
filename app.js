@@ -7,7 +7,14 @@ import { addExpense, updateExpense, deleteExpense, totalCents } from "./expenses
 import { formatCents, formatSignedCents, centsToInput } from "./money.js";
 import { calculateBalances, settleUp } from "./settle.js";
 import { buildSummary } from "./summary.js";
-import { loadTrip, saveTrip, clearTrip, emptyTrip, MAX_TRIP_NAME_LENGTH } from "./storage.js";
+import {
+  loadTrip,
+  saveTrip,
+  clearTrip,
+  emptyTrip,
+  STORAGE_KEY,
+  MAX_TRIP_NAME_LENGTH,
+} from "./storage.js";
 
 // The browser's storage. Some browsers block it (e.g. strict privacy settings);
 // then we use a stand-in that can't save, and tell the user.
@@ -64,6 +71,11 @@ function nameOf(personId) {
 // so nothing can be changed without being saved.
 function render() {
   save();
+  draw();
+}
+
+// Redraw only (no save). Used when another tab changed the data.
+function draw() {
   renderPeople();
   renderExpenseForm();
   renderExpenses();
@@ -448,8 +460,25 @@ function save() {
 }
 
 if (loaded.problem === "unreadable") {
-  storageStatus.textContent = "The saved trip couldn't be read, so a new trip was started.";
+  storageStatus.textContent = loaded.backedUp
+    ? "The saved trip couldn't be read, so a new trip was started. A copy of the old data was kept in this browser."
+    : "The saved trip couldn't be read, so a new trip was started.";
 }
+
+// If the app is open in another tab and the trip changes there, show the same
+// trip here, so two tabs can't silently overwrite each other's work.
+// (The browser sends this "storage" event only to the OTHER tabs.)
+window.addEventListener("storage", (event) => {
+  if (event.key !== STORAGE_KEY && event.key !== null) return; // not our data
+  const fresh = loadTrip(storage);
+  if (fresh.problem) return; // never replace good data here with something unreadable
+
+  Object.assign(state, fresh.trip);
+  if (!state.people.some((p) => p.id === editingPersonId)) editingPersonId = null;
+  if (editingExpenseId && !state.expenses.some((e) => e.id === editingExpenseId)) resetExpenseForm();
+  if (document.activeElement !== tripNameInput) tripNameInput.value = state.tripName;
+  draw();
+});
 
 newTripButton.addEventListener("click", () => {
   const question =

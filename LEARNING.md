@@ -25,6 +25,13 @@ What I learned building my first web app: terms, decisions and commands.
 | `.gitignore` | List of files Git must never track (secrets like `.env`, system junk, editor settings). |
 | `.gitattributes` | Tells Git how to treat files; ours forces LF line endings everywhere (no more CRLF warnings). |
 | `chore/` branch | Prefix for maintenance work that adds no feature. |
+| Dependency audit | Checking all outside code the project uses against a public list of known security holes (`npm audit`). |
+| Lockfile (`package-lock.json`) | Exact record of every dependency and version. Ours lists none. |
+| Content Security Policy (CSP) | Rules the page gives the browser: only run this site's own files, block injected scripts. A site access list. |
+| Code review | Reading code as a critical outsider, listing findings with risk and fix. |
+| Backlog | Known improvements deliberately postponed. |
+| Accept (a risk) | Consciously not fixing something low-impact or handled elsewhere, and writing that down. |
+| `<noscript>` | Message shown only when JavaScript is switched off. |
 | Pre-publication review | Checking all files and the full Git history for personal or secret data before making a repo public. |
 | Git | Tool that records every version of the project's files, so I can see history and undo. |
 | Node.js | Runs JavaScript outside the browser; used for project tools (tests, local preview). |
@@ -137,6 +144,7 @@ What I learned building my first web app: terms, decisions and commands.
 | 14 | Money maths | Decimal euros / whole cents | **Whole cents** | Avoids computer rounding errors with decimals. |
 | 15 | Local preview tool | Live Preview (Microsoft) / Live Server (community) / `npx serve` | **Live Preview (Microsoft)** | Verified publisher, no npm dependency, nothing added to the project. |
 | 16 | Leftover cents in uneven splits | First ticked person / payer / random | **One extra cent each to the first people in list order** | Predictable, testable, always adds up exactly. |
+| 18 | Code review findings | Fix / accept / backlog each | **Fixed:** backup of unreadable data, two-tab sync, noscript. **Accepted:** HTTPS needed for IDs and clipboard (host provides it). **Backlog:** in-page confirm dialogs, aria-describedby, thousands separators. | Fix what can lose data; accept what's covered elsewhere; postpone polish. |
 | 17 | Repo visibility (Phase 3) | Tidy then public / public as is / stay private | **Tidy, then public** | Pre-publication scan found no secrets and no real name/email. Free secret scanning, portfolio, fits an open-source license. Old commits keep the Windows username in paths: accepted, low sensitivity. |
 
 ---
@@ -173,6 +181,8 @@ What I learned building my first web app: terms, decisions and commands.
 | `git merge feature/people` | Bring the branch's commits into the current branch. |
 | `git branch -d feature/people` | Safe delete of a finished branch (refuses if work is unmerged). |
 | `npm test` | Runs all automated tests (defined in package.json as `node --test`). |
+| `npm install` | Installs dependencies listed in package.json and writes package-lock.json. |
+| `npm audit` | Checks dependencies for known vulnerabilities (read-only). |
 | `git diff` | Shows exact uncommitted changes (red `-` old, green `+` new). Read-only. Press `q` to exit. |
 | `git restore <file>` | ⚠️ Discards uncommitted changes to a file, back to the last commit. Irreversible for those changes. |
 

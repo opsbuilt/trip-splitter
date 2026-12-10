@@ -11,6 +11,7 @@ import {
   serialize,
   deserialize,
   STORAGE_KEY,
+  BACKUP_KEY,
 } from "../storage.js";
 
 function fakeStorage(initial = {}) {
@@ -62,9 +63,25 @@ test("clearTrip removes the saved trip", () => {
   assert.equal(storage.getItem(STORAGE_KEY), null);
 });
 
-test("damaged text: empty trip, reported as unreadable", () => {
+test("damaged text: empty trip, reported as unreadable, and a backup copy is kept", () => {
   const storage = fakeStorage({ [STORAGE_KEY]: "{ this is not json" });
-  assert.deepEqual(loadTrip(storage), { trip: emptyTrip(), problem: "unreadable" });
+  assert.deepEqual(loadTrip(storage), { trip: emptyTrip(), problem: "unreadable", backedUp: true });
+  assert.equal(storage.getItem(BACKUP_KEY), "{ this is not json");
+});
+
+test("data from a newer app version is backed up, not lost", () => {
+  const future = JSON.stringify({ version: 2, somethingNew: true });
+  const storage = fakeStorage({ [STORAGE_KEY]: future });
+  assert.equal(loadTrip(storage).problem, "unreadable");
+  assert.equal(storage.getItem(BACKUP_KEY), future);
+});
+
+test("backup that can't be written is reported, not crashed on", () => {
+  const storage = fakeStorage({ [STORAGE_KEY]: "garbage" });
+  storage.setItem = () => {
+    throw new Error("full");
+  };
+  assert.deepEqual(loadTrip(storage), { trip: emptyTrip(), problem: "unreadable", backedUp: false });
 });
 
 test("blocked storage: load reports unavailable, save returns false", () => {
