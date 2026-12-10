@@ -23,7 +23,7 @@ Trip cost splitter web app: friends enter who paid what during a trip (fuel, acc
 
 ## Tech choices so far
 - Tool installs via winget.
-- Project folder: `C:\Users\velik\Projects\trip-splitter` (outside OneDrive).
+- Project folder: `~\Projects\trip-splitter` (outside OneDrive).
 - Git: author `opsbuilt`, GitHub no-reply email, default branch `main`, auth via HTTPS + Git Credential Manager.
 - App tech stack: plain HTML + CSS + JavaScript (ES modules), no framework, no build step, no npm dependencies. localStorage for persistence. Tests with Node's built-in runner (`node --test`). Money in integer cents. Static site. Full scope in `SCOPE.md`.
 - Local preview: VS Code Live Preview (Microsoft) at http://127.0.0.1:3000. Hosting: decide in Phase 5.
@@ -44,7 +44,6 @@ Phase 0 progress:
 - [x] Phase 0 closing drill: commit `1dfbf22` + plain `git push` — **Phase 0 COMPLETE (2026-12-07)**
 
 Repo: https://github.com/opsbuilt/trip-splitter (private; plan: review contents, then make public before Phase 3).
-Note: Claude's own shell may not find `git` until the app restarts (PATH was updated after it started); ask the user to run Git commands meanwhile.
 
 Phase 1 progress:
 - [x] Requirements: all 7 defaults accepted; test scenario = 5 people, fuel + food
@@ -58,16 +57,22 @@ Phase 2 progress:
 - [x] Skeleton committed + pushed on main (`fbf01e9`)
 - [x] Increment 2: People (add / rename / remove, validation): 11 manual checks passed; merged to main + pushed (`15285f0`). In memory only (storage is a later increment).
 - [x] Increment 3: Expenses: money.js (parse "64.50"/"64,50"/"€120" → cents, format), expenses.js, form + list + trip total. 14 manual checks passed; merged + pushed (`f62a49b`).
-- [x] Increment 4: settle-up maths: settle.js (splitEvenly, calculateBalances, settleUp greedy), package.json (`"type": "module"`, `npm test` = `node --test`, no deps), tests. Merged + pushed (`cb1265c`). Break/restore drill offered; user moved on (unclear if done). Teach `git restore` again when a real need arises.
+- [x] Increment 4: settle-up maths: settle.js (splitEvenly, calculateBalances, settleUp greedy), package.json (`"type": "module"`, `npm test` = `node --test`, no deps), tests. Merged + pushed (`cb1265c`). `git restore` explained; practise it when a real need arises.
 - [x] Increment 5: Results: transfers, balance table (+ green / − red), Copy summary (clipboard + textarea fallback). Merged + pushed (`6f05dd3`).
 - [x] Increment 6: Storage: storage.js (localStorage key `trip-splitter`, JSON `version: 1`, strict validation on load, `unreadable`/`unavailable` handling), trip name (max 60, in summary), New trip (confirm, clears storage), save warning if storage blocked. render() saves on every change. Merged + pushed (`e500c81`).
 - [x] Done check: all 23 SCOPE.md in-scope boxes ticked; 29 tests pass; manual tests passed at desktop + iPhone SE; Claude checked 360 px with long names/amounts (no overflow). **Phase 2 COMPLETE (2026-12-08)** (not yet live: that's Phase 5).
 
 Working notes:
 - Feature workflow: branch → code → test → commit on branch → switch main → merge → push → `git branch -d`.
-- Git commands: give ONE command per message with expected output (user has replied "done" without running multi-command lists, and once skipped the commit). Verify state with `git status`/`git log` before moving on.
-- User often opens a new terminal tab per command and sometimes re-pastes old output; trust the repo state, not the paste.
-- Claude can read the user's terminal tabs in the app and run read-only git commands itself.
-- Commit vs push was explained (commit = local logbook entry, push = send to GitHub); re-check occasionally.
+- Git commands: one command per message, each with its expected output. This pace works best.
+- After Git steps, confirm the repository state with `git status` / `git log` before moving on.
+- Claude can read the terminal tabs in the app and run read-only git commands itself.
 
-Next step: commit the SCOPE.md ticks + notes, then Phase 3 (security & quality). First item: review repo contents and decide on making it public (enables free secret scanning).
+Phase 3 progress:
+- [x] Pre-publication review: no secrets, no real name/email anywhere in history. Decision A: tidy then go public. Home-folder paths replaced with `~`, working notes made neutral. Old commits still contain the Windows username in paths (accepted: low sensitivity).
+- [ ] Commit + push the tidy-up, then user switches repo to public (GitHub Settings → Danger Zone).
+- [ ] Secret scanning + push protection, Dependabot alerts
+- [ ] .gitignore, .gitattributes (stop CRLF warnings), npm audit
+- [ ] Content Security Policy, final code review
+
+Next step: commit the tidy-up on main, push, then make the repo public.

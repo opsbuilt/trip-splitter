@@ -12,10 +12,13 @@ What I learned building my first web app: terms, decisions and commands.
 | PowerShell | Windows' command language used inside the terminal. |
 | Prompt | The line ending in `>` showing the terminal is ready, and which folder you're in. |
 | Command | One typed instruction, run with Enter. |
-| Home folder | My personal folder: `C:\Users\velik`. The terminal starts here. |
+| Home folder | My personal folder, `C:\Users\<my Windows username>`, written `~` for short. The terminal starts here. |
 | Directory | Another word for folder. |
 | Relative path | A path starting from the current folder (e.g. `Projects\trip-splitter`). |
-| Absolute path | A full path from the drive (e.g. `C:\Users\velik\Projects\trip-splitter`). |
+| Absolute path | A full path from the drive (e.g. `C:\Users\<username>\Projects\trip-splitter`). |
+| `~` (tilde) | Shorthand for my home folder. Keeps my Windows username out of shared notes. |
+| Secret scanning | GitHub checks every push for passwords/keys and blocks the push if it finds one. |
+| Pre-publication review | Checking all files and the full Git history for personal or secret data before making a repo public. |
 | Git | Tool that records every version of the project's files, so I can see history and undo. |
 | Node.js | Runs JavaScript outside the browser; used for project tools (tests, local preview). |
 | npm | Node Package Manager: downloads ready-made code libraries. Comes with Node.js. |
@@ -114,7 +117,7 @@ What I learned building my first web app: terms, decisions and commands.
 | 1 | How to install tools | winget / manual installers | **winget** | Built into Windows 11, official packages, repeatable, teaches the terminal, avoids fake download sites. |
 | 2 | Node.js version | LTS / Current | **LTS** | Stable and supported long-term. |
 | 3 | PowerShell script policy | RemoteSigned (user) / use `npm.cmd` / Unrestricted | **RemoteSigned, CurrentUser scope** | Microsoft's standard developer setting; only affects my user; reversible. Undo: `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Undefined` |
-| 4 | Project location | Documents / Desktop / `C:\Users\velik\Projects` | **`C:\Users\velik\Projects\trip-splitter`** | Outside OneDrive sync, which can conflict with Git. GitHub will be the backup. |
+| 4 | Project location | Documents / Desktop / `~\Projects` | **`~\Projects\trip-splitter`** | Outside OneDrive sync, which can conflict with Git. GitHub will be the backup. |
 | 5 | GitHub 2FA method | SMS / authenticator app | **Authenticator app** | More secure than SMS; recovery codes saved as backup. |
 | 6 | Email on commits | Real email / GitHub no-reply | **No-reply** | Commit emails are public; keeps my real email away from spammers. |
 | 7 | Default branch name | master / main | **main** | GitHub's standard. |
@@ -125,8 +128,9 @@ What I learned building my first web app: terms, decisions and commands.
 | 12 | MVP requirements | 7 questions (see SCOPE.md) | **All recommended defaults** | Per-expense "shared by", equal split, one currency, one trip, copy-text summary, edit/delete, English. |
 | 13 | Tech stack | Plain HTML/CSS/JS / Vite / React | **Plain HTML + CSS + JS, `node --test` for tests** | No dependencies, no build step, fully understandable, minimal security upkeep. |
 | 14 | Money maths | Decimal euros / whole cents | **Whole cents** | Avoids computer rounding errors with decimals. |
-| 16 | Leftover cents in uneven splits | First ticked person / payer / random | **One extra cent each to the first people in list order** | Predictable, testable, always adds up exactly. |
 | 15 | Local preview tool | Live Preview (Microsoft) / Live Server (community) / `npx serve` | **Live Preview (Microsoft)** | Verified publisher, no npm dependency, nothing added to the project. |
+| 16 | Leftover cents in uneven splits | First ticked person / payer / random | **One extra cent each to the first people in list order** | Predictable, testable, always adds up exactly. |
+| 17 | Repo visibility (Phase 3) | Tidy then public / public as is / stay private | **Tidy, then public** | Pre-publication scan found no secrets and no real name/email. Free secret scanning, portfolio, fits an open-source license. Old commits keep the Windows username in paths: accepted, low sensitivity. |
 
 ---
 
