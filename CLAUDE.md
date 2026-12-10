@@ -18,15 +18,15 @@ Trip cost splitter web app: friends enter who paid what during a trip (fuel, acc
 - Phase 2: Build in small increments (run locally, test desktop + phone size, commit, push; learn Git workflow) ✅ done
 - Phase 3: Security & quality ✅ done (HTTPS + frame-ancestors header carried to Phase 5)
 - Phase 4: Legal basics ✅ done (open question: controller name in privacy notice)
-- Phase 5: Publish (free host connected to GitHub, auto-deploy on push, optional custom domain) ← **current**
-- Phase 6: After launch (feedback, fixes, safe updates, monitoring, backups, optional PWA)
+- Phase 5: Publish ✅ done: https://trip-splitter.opsbuilt.workers.dev (Cloudflare, auto-deploy from main)
+- Phase 6: After launch (feedback, fixes, safe updates, monitoring, backups, optional PWA) ← **current**
 
 ## Tech choices so far
 - Tool installs via winget.
 - Project folder: `~\Projects\trip-splitter` (outside OneDrive).
 - Git: author `opsbuilt`, GitHub no-reply email, default branch `main`, auth via HTTPS + Git Credential Manager.
 - App tech stack: plain HTML + CSS + JavaScript (ES modules), no framework, no build step, no npm dependencies. localStorage for persistence. Tests with Node's built-in runner (`node --test`). Money in integer cents. Static site. Full scope in `SCOPE.md`.
-- Local preview: VS Code Live Preview (Microsoft) at http://127.0.0.1:3000. Hosting: decide in Phase 5.
+- Local preview: VS Code Live Preview (Microsoft) at http://127.0.0.1:3000. Hosting: Cloudflare Workers (static assets), auto-deploy from `main`; security headers in `_headers`.
 - Code layout: pure rule modules (people.js, expenses.js, money.js, settle.js, summary.js, storage.js) + app.js (page wiring, all text via textContent) + tests/ (29 tests).
 
 ## Current status
@@ -101,4 +101,9 @@ Phase 5 progress:
 - [x] Placeholders filled: host (Cloudflare) in PRIVACY.md, live link in README. Branch `docs/launch-links`.
 - [x] Live site tested: user on phone (works very well), Claude on desktop browser
 
-Next step: merge + push `docs/launch-links`, then Phase 5 done check and start Phase 6 (after launch).
+- [x] Merged + pushed (`45aedb6`), live after ~70 s. **Phase 5 COMPLETE (2026-12-10).** Optional custom domain: skipped for now (costs money).
+
+Phase 6 progress:
+- [ ] Privacy notice moved to own page `privacy.html` (user spotted the footer link went to GitHub; decision #22). PRIVACY.md is now a pointer. Tested locally. To commit on a branch, push, verify live.
+
+Next step: commit + push privacy page, verify live; then rest of Phase 6.

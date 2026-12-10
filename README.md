@@ -17,7 +17,7 @@ Enter who is on the trip and who paid what (fuel, accommodation, food…). The a
 
 ## Privacy
 
-No cookies, no analytics, no tracking. Everything you type stays in your own browser on your own device. See [PRIVACY.md](PRIVACY.md).
+No cookies, no analytics, no tracking. Everything you type stays in your own browser on your own device. See the [privacy notice](https://trip-splitter.opsbuilt.workers.dev/privacy.html).
 
 ## Run it on your computer
 
@@ -42,6 +42,8 @@ This runs the automated tests for the money maths, settle-up, summary text and s
 | File | What it does |
 |---|---|
 | `index.html` | The page structure |
+| `privacy.html` | The privacy notice page |
+| `_headers` | Security headers sent by the host (Cloudflare) |
 | `style.css` | The look; phone-first layout |
 | `app.js` | Connects the page to the rules below; draws everything |
 | `people.js` | Rules for names (required, max 30 characters, no duplicates) |

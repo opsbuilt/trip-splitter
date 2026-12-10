@@ -400,6 +400,26 @@ h3 {
   color: var(--accent);
 }
 
+/* Privacy notice page (privacy.html) */
+.back-link {
+  margin: 0 0 0.75rem;
+}
+
+.back-link a,
+.doc a,
+footer a {
+  color: var(--accent);
+}
+
+.doc ul {
+  margin: 0.25rem 0;
+  padding-left: 1.25rem;
+}
+
+.doc li + li {
+  margin-top: 0.25rem;
+}
+
 /* Shown only when JavaScript is off */
 .noscript {
   margin: 0;
