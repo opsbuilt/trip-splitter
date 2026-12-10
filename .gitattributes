@@ -1,0 +1,9 @@
+# .gitattributes: how Git treats files.
+# Text files always use LF line endings, on every computer.
+# This keeps the history clean and stops the "LF will be replaced by CRLF" warnings.
+* text=auto eol=lf
+
+# Images and other binary files: never touch them.
+*.png binary
+*.jpg binary
+*.ico binary

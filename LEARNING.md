@@ -18,6 +18,13 @@ What I learned building my first web app: terms, decisions and commands.
 | Absolute path | A full path from the drive (e.g. `C:\Users\<username>\Projects\trip-splitter`). |
 | `~` (tilde) | Shorthand for my home folder. Keeps my Windows username out of shared notes. |
 | Secret scanning | GitHub checks every push for passwords/keys and blocks the push if it finds one. |
+| Dependabot | GitHub robot that watches dependencies for known security holes and proposes fixes. |
+| Push protection | Blocks a push that contains a password or key, instead of only warning afterwards. |
+| CodeQL | GitHub's free code scanner (public repos): checks the JavaScript for common security mistakes after every push. |
+| GitHub Action | An automated job GitHub runs on its own computers when something happens in the repo (e.g. a push). |
+| `.gitignore` | List of files Git must never track (secrets like `.env`, system junk, editor settings). |
+| `.gitattributes` | Tells Git how to treat files; ours forces LF line endings everywhere (no more CRLF warnings). |
+| `chore/` branch | Prefix for maintenance work that adds no feature. |
 | Pre-publication review | Checking all files and the full Git history for personal or secret data before making a repo public. |
 | Git | Tool that records every version of the project's files, so I can see history and undo. |
 | Node.js | Runs JavaScript outside the browser; used for project tools (tests, local preview). |

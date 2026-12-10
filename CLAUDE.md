@@ -70,9 +70,10 @@ Working notes:
 
 Phase 3 progress:
 - [x] Pre-publication review: no secrets, no real name/email anywhere in history. Decision A: tidy then go public. Home-folder paths replaced with `~`, working notes made neutral. Old commits still contain the Windows username in paths (accepted: low sensitivity).
-- [ ] Commit + push the tidy-up, then user switches repo to public (GitHub Settings → Danger Zone).
-- [ ] Secret scanning + push protection, Dependabot alerts
-- [ ] .gitignore, .gitattributes (stop CRLF warnings), npm audit
+- [x] Tidy-up pushed (`5e41ff0`); repo is now **public** (2026-12-10).
+- [x] GitHub security: secret scanning + push protection, Dependabot alerts + security updates (+ malware alerts), private vulnerability reporting, CodeQL default setup (first run started 2026-12-10; check result). AI Scan / agentic autofix left off (paid credits).
+- [ ] .gitignore + .gitattributes (`* text=auto eol=lf`) on branch `chore/safety-files`: written, awaiting commit/merge
+- [ ] npm audit (needs a lockfile: `npm install` creates package-lock.json with zero deps)
 - [ ] Content Security Policy, final code review
 
 Next step: commit the tidy-up on main, push, then make the repo public.

@@ -1,0 +1,25 @@
+# .gitignore: files Git must never track.
+# A guard rail: even if one of these appears in the folder, `git add .` skips it.
+
+# Secrets (passwords, API keys, tokens). Never commit these.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Downloaded dependencies (we have none, but just in case)
+node_modules/
+
+# Windows and macOS system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Personal editor settings
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
