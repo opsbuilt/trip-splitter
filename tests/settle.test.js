@@ -55,13 +55,13 @@ test("splitEvenly: the parts always add up to the original amount", () => {
 // ---------- The SCOPE.md test trip (worked out by hand) ----------
 
 const trip = {
-  people: ["Ana", "Bojan", "Marko", "Nina", "Tina"].map(person),
+  people: ["Alex", "Ben", "Max", "Nora", "Tom"].map(person),
   expenses: [
-    expense(12000, "Marko", ["Ana", "Bojan", "Marko", "Nina", "Tina"]), // Fuel (outbound)
-    expense(6450, "Ana", ["Ana", "Bojan", "Marko", "Nina", "Tina"]), // Groceries
-    expense(9000, "Bojan", ["Ana", "Bojan", "Marko"]), // Dinner
-    expense(10000, "Marko", ["Ana", "Bojan", "Marko", "Nina", "Tina"]), // Fuel (return)
-    expense(3740, "Nina", ["Nina", "Tina"]), // Lunch
+    expense(12000, "Max", ["Alex", "Ben", "Max", "Nora", "Tom"]), // Fuel (outbound)
+    expense(6450, "Alex", ["Alex", "Ben", "Max", "Nora", "Tom"]), // Groceries
+    expense(9000, "Ben", ["Alex", "Ben", "Max"]), // Dinner
+    expense(10000, "Max", ["Alex", "Ben", "Max", "Nora", "Tom"]), // Fuel (return)
+    expense(3740, "Nora", ["Nora", "Tom"]), // Lunch
   ],
 };
 
@@ -70,11 +70,11 @@ test("test trip: paid, fair share and balance match the hand calculation", () =>
   const table = balances.map((b) => [b.personId, b.paidCents, b.shareCents, b.balanceCents]);
   assert.deepEqual(table, [
     // person   paid   share  balance
-    ["Ana", 6450, 8690, -2240],
-    ["Bojan", 9000, 8690, 310],
-    ["Marko", 22000, 8690, 13310],
-    ["Nina", 3740, 7560, -3820],
-    ["Tina", 0, 7560, -7560],
+    ["Alex", 6450, 8690, -2240],
+    ["Ben", 9000, 8690, 310],
+    ["Max", 22000, 8690, 13310],
+    ["Nora", 3740, 7560, -3820],
+    ["Tom", 0, 7560, -7560],
   ]);
 });
 
@@ -86,10 +86,10 @@ test("test trip: balances add up to exactly zero", () => {
 test("test trip: 4 transfers, matching the hand calculation", () => {
   const balances = calculateBalances(trip.people, trip.expenses);
   assert.deepEqual(settleUp(balances), [
-    { from: "Tina", to: "Marko", amountCents: 7560 },
-    { from: "Nina", to: "Marko", amountCents: 3820 },
-    { from: "Ana", to: "Marko", amountCents: 1930 },
-    { from: "Ana", to: "Bojan", amountCents: 310 },
+    { from: "Tom", to: "Max", amountCents: 7560 },
+    { from: "Nora", to: "Max", amountCents: 3820 },
+    { from: "Alex", to: "Max", amountCents: 1930 },
+    { from: "Alex", to: "Ben", amountCents: 310 },
   ]);
 });
 

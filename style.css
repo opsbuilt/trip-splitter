@@ -378,6 +378,28 @@ h3 {
   display: none;
 }
 
+/* Privacy section in the footer */
+.privacy {
+  margin: 0.5rem 0;
+}
+
+.privacy summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.privacy p {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.privacy a {
+  color: var(--accent);
+}
+
 /* Shown only when JavaScript is off */
 .noscript {
   margin: 0;

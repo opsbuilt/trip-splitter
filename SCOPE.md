@@ -1,6 +1,6 @@
 # SCOPE.md: Trip Splitter v1 (MVP)
 
-**Purpose:** a group of friends records who paid what on a trip. The app shows each person's balance and the fewest practical transfers to settle up ("Marko pays Ana €42").
+**Purpose:** a group of friends records who paid what on a trip. The app shows each person's balance and the fewest practical transfers to settle up ("Max pays Alex €42").
 
 **Users:** one person enters everything for the group, on a phone or computer, then shares the result as text.
 
@@ -88,15 +88,15 @@ This never needs more than (people − 1) transfers and is usually the true mini
 
 ## Test scenario (from a real trip: 5 people, fuel and food)
 
-People: Ana, Bojan, Marko, Nina, Tina (sample names)
+People: Alex, Ben, Max, Nora, Tom (sample names)
 
 | Expense | Amount | Paid by | Shared by |
 |---|---|---|---|
-| Fuel (outbound) | €120.00 | Marko | everyone |
-| Groceries | €64.50 | Ana | everyone |
-| Dinner | €90.00 | Bojan | Ana, Bojan, Marko (3 people) |
-| Fuel (return) | €100.00 | Marko | everyone |
-| Lunch | €37.40 | Nina | Nina, Tina |
+| Fuel (outbound) | €120.00 | Max | everyone |
+| Groceries | €64.50 | Alex | everyone |
+| Dinner | €90.00 | Ben | Alex, Ben, Max (3 people) |
+| Fuel (return) | €100.00 | Max | everyone |
+| Lunch | €37.40 | Nora | Nora, Tom |
 
 Expected results will be worked out by hand and written as tests in Phase 2/3.
 

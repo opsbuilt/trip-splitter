@@ -31,10 +31,10 @@ function brokenStorage() {
 }
 
 const sampleTrip = {
-  tripName: "Bled weekend",
+  tripName: "Beach weekend",
   people: [
-    { id: "a", name: "Ana" },
-    { id: "m", name: "Marko" },
+    { id: "a", name: "Alex" },
+    { id: "m", name: "Max" },
   ],
   expenses: [{ id: "e1", description: "Fuel", amountCents: 12000, paidBy: "m", sharedBy: ["a", "m"] }],
 };
@@ -103,7 +103,7 @@ test("loaded data that breaks the app's rules is rejected", () => {
     "duplicate person id": (d) => d.people.push({ id: "a", name: "Other" }),
     "empty name": (d) => (d.people[0].name = "  "),
     "name too long": (d) => (d.people[0].name = "x".repeat(31)),
-    "people not a list": (d) => (d.people = "Ana"),
+    "people not a list": (d) => (d.people = "Alex"),
     "trip name not text": (d) => (d.tripName = 42),
   };
   for (const [label, change] of Object.entries(badChanges)) {

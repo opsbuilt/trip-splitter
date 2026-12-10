@@ -378,7 +378,7 @@ function renderResults() {
   const transfers = settleUp(balances);
   latest = { balances, transfers };
 
-  // Transfers: "Tina pays Marko €75.60"
+  // Transfers: "Tom pays Max €75.60"
   transfersList.replaceChildren(
     ...transfers.map((t) => {
       const li = el("li");

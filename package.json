@@ -2,6 +2,7 @@
   "name": "trip-splitter",
   "private": true,
   "description": "Split trip costs with friends and see who pays whom.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "test": "node --test"

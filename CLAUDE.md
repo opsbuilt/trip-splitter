@@ -7,7 +7,7 @@
 - Keep `LEARNING.md` updated (glossary, decisions, commands) and this file updated (status).
 
 ## Project goal
-Trip cost splitter web app: friends enter who paid what during a trip (fuel, accommodation, food...). The app shows each person's balance and the minimum set of transfers to settle up ("Marko pays Ana €42").
+Trip cost splitter web app: friends enter who paid what during a trip (fuel, accommodation, food...). The app shows each person's balance and the minimum set of transfers to settle up ("Max pays Alex €42").
 - Free, no monetization. Goal is learning the full process end to end, through to a live public link.
 - Must work well on phones and computers.
 - v1: no logins, no database, no backend. Persistence (if any) in the user's own browser.
@@ -16,8 +16,8 @@ Trip cost splitter web app: friends enter who paid what during a trip (fuel, acc
 - Phase 0: Setup on Windows (terminal, Git, Node.js, VS Code, GitHub + 2FA, connect Git to GitHub) ✅ done
 - Phase 1: Scope the MVP (features, out of scope, tech stack) ✅ done
 - Phase 2: Build in small increments (run locally, test desktop + phone size, commit, push; learn Git workflow) ✅ done
-- Phase 3: Security & quality ← **current** (.gitignore, secret scanning, Dependabot, audit, input handling, HTTPS, tests for settle-up maths, code review)
-- Phase 4: Legal basics for an EU free app (privacy policy/cookie notice, open-source license, flag pro advice)
+- Phase 3: Security & quality ✅ done (HTTPS + frame-ancestors header carried to Phase 5)
+- Phase 4: Legal basics for an EU free app (privacy policy/cookie notice, open-source license, flag pro advice) ← **current**
 - Phase 5: Publish (free host connected to GitHub, auto-deploy on push, optional custom domain)
 - Phase 6: After launch (feedback, fixes, safe updates, monitoring, backups, optional PWA)
 
@@ -76,7 +76,7 @@ Phase 3 progress:
 - [x] npm audit: 0 vulnerabilities (package-lock.json created, zero deps; uncommitted, on branch `chore/hardening`)
 - [x] CSP meta tag in index.html (on `chore/hardening`): verified in browser, app works, injected inline script blocked. `frame-ancestors` can't be set via meta: add as a host header in Phase 5.
 - [x] Code review: user chose to fix 1, 2, 3 (done on `chore/hardening`, 31 tests pass, verified in browser: backup kept, two tabs stay in sync, noscript present). 4 accepted, 5 + 6 backlog.
-- [ ] Commit + merge `chore/hardening` (package-lock.json, CSP, fixes) → Phase 3 done check.
+- [x] `chore/hardening` merged + pushed (`bc21605`). **Phase 3 COMPLETE (2026-12-10)**, except two items that belong to hosting (Phase 5): HTTPS, and `frame-ancestors 'none'` as a host header. Re-check the CodeQL run for `bc21605` (was in progress).
 
 Review findings (2026-12-10):
 1. FIXED: unreadable saved data is copied to `trip-splitter-backup` before starting fresh.
@@ -86,4 +86,11 @@ Review findings (2026-12-10):
 5. Accept: `confirm()` dialogs may be blocked in some in-app browsers. Backlog.
 6. Backlog: errors not linked to inputs via aria-describedby; no thousands separator in amounts.
 
-Next step: commit the tidy-up on main, push, then make the repo public.
+Phase 4 progress:
+- [x] Privacy & cookies: decision A (no banner, short notice). PRIVACY.md + collapsible "Privacy" section in footer written (uncommitted; host name placeholder "[added at launch]" to fill in Phase 5).
+- [x] License: MIT, "Copyright (c) 2026 opsbuilt". LICENSE file + `"license": "MIT"` in package.json (uncommitted).
+- [x] README.md drafted (uncommitted; live link placeholder "[link added at launch]" for Phase 5). Example names switched to English (Alex, Ben, Max, Nora, Tom; "Beach weekend").
+- [x] List of points to check with a professional: in LEARNING.md ("Legal" section). Open question #1: handle vs real name as GDPR "controller" in the privacy notice (medium). User to decide whether to ask a professional / data-protection authority.
+- [ ] Commit Phase 4 on a branch (`docs/legal`), merge, push → Phase 4 done check.
+
+Next step: Phase 4 step 1, privacy and cookies.

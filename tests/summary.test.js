@@ -20,14 +20,14 @@ const expense = (amountCents, paidBy, sharedBy) => ({
 });
 
 test("summary for the SCOPE.md test trip", () => {
-  const people = ["Ana", "Bojan", "Marko", "Nina", "Tina"].map(person);
+  const people = ["Alex", "Ben", "Max", "Nora", "Tom"].map(person);
   const all = people.map((p) => p.id);
   const expenses = [
-    expense(12000, "Marko", all),
-    expense(6450, "Ana", all),
-    expense(9000, "Bojan", ["Ana", "Bojan", "Marko"]),
-    expense(10000, "Marko", all),
-    expense(3740, "Nina", ["Nina", "Tina"]),
+    expense(12000, "Max", all),
+    expense(6450, "Alex", all),
+    expense(9000, "Ben", ["Alex", "Ben", "Max"]),
+    expense(10000, "Max", all),
+    expense(3740, "Nora", ["Nora", "Tom"]),
   ];
 
   assert.equal(
@@ -37,17 +37,17 @@ test("summary for the SCOPE.md test trip", () => {
       "Total spent: €411.90 (5 expenses)",
       "",
       "Balances:",
-      "Ana: owes €22.40",
-      "Bojan: gets back €3.10",
-      "Marko: gets back €133.10",
-      "Nina: owes €38.20",
-      "Tina: owes €75.60",
+      "Alex: owes €22.40",
+      "Ben: gets back €3.10",
+      "Max: gets back €133.10",
+      "Nora: owes €38.20",
+      "Tom: owes €75.60",
       "",
       "To settle up:",
-      "1. Tina pays Marko €75.60",
-      "2. Nina pays Marko €38.20",
-      "3. Ana pays Marko €19.30",
-      "4. Ana pays Bojan €3.10",
+      "1. Tom pays Max €75.60",
+      "2. Nora pays Max €38.20",
+      "3. Alex pays Max €19.30",
+      "4. Alex pays Ben €3.10",
     ].join("\n")
   );
 });
@@ -65,8 +65,8 @@ test("summary includes the trip name when there is one", () => {
   const people = ["A", "B"].map(person);
   const expenses = [expense(500, "A", ["A", "B"])];
   const balances = calculateBalances(people, expenses);
-  const text = buildSummary({ tripName: "  Bled weekend ", people, expenses, balances, transfers: settleUp(balances) });
-  assert.match(text, /^Trip Splitter summary: Bled weekend\n/);
+  const text = buildSummary({ tripName: "  Beach weekend ", people, expenses, balances, transfers: settleUp(balances) });
+  assert.match(text, /^Trip Splitter summary: Beach weekend\n/);
 });
 
 test("summary says '1 expense', not '1 expenses'", () => {

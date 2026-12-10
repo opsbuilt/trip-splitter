@@ -32,6 +32,14 @@ What I learned building my first web app: terms, decisions and commands.
 | Backlog | Known improvements deliberately postponed. |
 | Accept (a risk) | Consciously not fixing something low-impact or handled elsewhere, and writing that down. |
 | `<noscript>` | Message shown only when JavaScript is switched off. |
+| GDPR | EU law on handling personal data (anything identifying a person: names, emails, IP addresses). |
+| ePrivacy ("cookie law") | EU rule: storing/reading info on a device needs consent, unless strictly necessary for a service the user asked for. |
+| IP address | A device's numeric internet address; every website visit reveals it to the host. Counts as personal data. |
+| README | The repo's front page: what the project is, how to run it, license. GitHub shows it under the file list. |
+| Open-source license | Legal text saying what others may do with your code. Without one: "all rights reserved". |
+| MIT License | Short permissive license: anyone may use/copy/change the code if they keep the copyright notice; no warranty. |
+| Copyleft | License type (GPL, EUPL) requiring published modified versions to stay open under the same license. |
+| Privacy notice | Plain-language explanation of what data an app handles and how to delete it. |
 | Pre-publication review | Checking all files and the full Git history for personal or secret data before making a repo public. |
 | Git | Tool that records every version of the project's files, so I can see history and undo. |
 | Node.js | Runs JavaScript outside the browser; used for project tools (tests, local preview). |
@@ -113,7 +121,7 @@ What I learned building my first web app: terms, decisions and commands.
 | Off-by-one bug | A classic error where a count or limit is wrong by exactly one (e.g. `<=` instead of `<`). |
 | Clipboard | The computer's copy/paste memory. The browser only allows writing to it on secure pages (https or localhost). |
 | Fallback | Plan B when the normal way fails (e.g. show the text to copy by hand if automatic copy is blocked). |
-| JSON | A standard text format for data, e.g. `{"name":"Ana"}`. localStorage only stores text, so the trip is saved as JSON. |
+| JSON | A standard text format for data, e.g. `{"name":"Alex"}`. localStorage only stores text, so the trip is saved as JSON. |
 | Data version | A number saved with the data (`version: 1`) so a future app version knows what format it's reading. |
 | Validate on load | Saved data is checked against the same rules as the forms before use, because it could be damaged or edited by hand. |
 | Per browser, per device | localStorage belongs to one browser on one device: phone and laptop have separate trips; clearing browser data deletes it. |
@@ -144,8 +152,28 @@ What I learned building my first web app: terms, decisions and commands.
 | 14 | Money maths | Decimal euros / whole cents | **Whole cents** | Avoids computer rounding errors with decimals. |
 | 15 | Local preview tool | Live Preview (Microsoft) / Live Server (community) / `npx serve` | **Live Preview (Microsoft)** | Verified publisher, no npm dependency, nothing added to the project. |
 | 16 | Leftover cents in uneven splits | First ticked person / payer / random | **One extra cent each to the first people in list order** | Predictable, testable, always adds up exactly. |
+| 20 | License (Phase 4) | MIT / Apache 2.0 / EUPL or GPL | **MIT**, "Copyright (c) 2026 opsbuilt" | Simplest and most common; one page; includes no-warranty clause; fits learning/portfolio project. Handle, not real name. |
+| 19 | Privacy & cookies (Phase 4) | No banner + short notice / nothing / cookie banner | **No banner + short privacy notice** (footer section + PRIVACY.md) | localStorage is strictly necessary for the service the user asked for, so no consent needed; no tracking. The notice covers grey areas (host IP logs, friends' names). Not legal advice. |
 | 18 | Code review findings | Fix / accept / backlog each | **Fixed:** backup of unreadable data, two-tab sync, noscript. **Accepted:** HTTPS needed for IDs and clipboard (host provides it). **Backlog:** in-page confirm dialogs, aria-describedby, thousands separators. | Fix what can lose data; accept what's covered elsewhere; postpone polish. |
 | 17 | Repo visibility (Phase 3) | Tidy then public / public as is / stay private | **Tidy, then public** | Pre-publication scan found no secrets and no real name/email. Free secret scanning, portfolio, fits an open-source license. Old commits keep the Windows username in paths: accepted, low sensitivity. |
+
+---
+
+## Legal: points to check with a professional (Phase 4)
+
+Not legal advice. Our reading is that the risk is low for a free, no-tracking hobby app. These are the points a data-protection advisor or lawyer could confirm, most important first. Free first stop: your national data-protection authority (many answer questions from the public at no cost).
+
+| # | Point | Why it matters | Our current position | Priority |
+|---|---|---|---|---|
+| 1 | **Who is named as responsible** in the privacy notice | GDPR expects a privacy notice to name the person responsible (the "controller") and give contact details. We use the handle `opsbuilt` + GitHub issues to keep the real name private. | Handle + GitHub contact. Possibly enough for a hobby app that collects nothing itself; unclear. | **Medium**: the one real open question |
+| 2 | Is a privacy notice required at all? | We don't receive any data; only the host logs IP addresses. | We publish one anyway (cheap, builds trust). | Low |
+| 3 | Host's data-protection terms | The host processes visitors' IP addresses on our behalf; GDPR expects a contract for that (a "DPA"). | Check when choosing the host (Phase 5): big hosts include a standard DPA in their terms. | Low–medium |
+| 4 | "Impressum" / site-owner details | Some EU countries require websites to show owner details. Usually only for commercial services. | None shown; app is free and non-commercial. | Low |
+| 5 | Liability for wrong results | Someone could rely on a wrong calculation. | MIT "as-is" clause for the code; maths covered by 31 tests. | Low |
+| 6 | Name "Trip Splitter" | Generic name; similar apps exist. A trademark issue is possible if we buy a matching domain. | Keep it; quick search before buying any domain (Phase 5). | Low |
+| 7 | Accessibility law (European Accessibility Act) | Applies to businesses' services, not free hobby projects. | Not applicable; we follow good practice anyway. | Low |
+
+Trigger to revisit all of this: adding accounts, a server, analytics, ads, donations or any payment.
 
 ---
 
