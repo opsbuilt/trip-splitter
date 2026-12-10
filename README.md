@@ -4,7 +4,7 @@ Split trip costs with friends and see who pays whom.
 
 Enter who is on the trip and who paid what (fuel, accommodation, food…). The app shows each person's balance and the fewest practical transfers to settle up, for example **"Max pays Alex €42"**. Then copy a summary into WhatsApp or email.
 
-**Live app:** _[link added at launch]_
+**Live app:** https://trip-splitter.opsbuilt.workers.dev
 
 ## Features
 

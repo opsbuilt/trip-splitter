@@ -97,8 +97,8 @@ Phase 5 progress:
 - [x] Host chosen: Cloudflare (decision #21). Dashboard created a **Worker with static assets** (not Pages): kept, same features. Project `trip-splitter`, linked to opsbuilt/trip-splitter, auto-deploy from main. Account subdomain `opsbuilt.workers.dev` (no real name). Expected URL: https://trip-splitter.opsbuilt.workers.dev
 - [x] Cloudflare account created by user, 2FA on (2026-12-10)
 - [x] Connected (GitHub app "Cloudflare Workers and Pages", only this repo). **LIVE: https://trip-splitter.opsbuilt.workers.dev** (2026-12-10). Claude checked: HTTPS, test trip gives the 4 expected transfers, saving works, console clean. Whole repo is served (notes, tests): accepted, all public anyway. Preview URLs toggle also on (harmless).
-- [ ] Security headers (frame-ancestors), check HTTPS
-- [ ] Fill placeholders: host in PRIVACY.md, live link in README
-- [ ] Test live site on phone + desktop
+- [x] Security headers via `_headers` (`c802ac1`): live after ~50 s = auto-deploy works. Verified: CSP with frame-ancestors none, X-Frame-Options DENY, nosniff, no-referrer, Permissions-Policy; app still works, console clean. HTTPS enforced (.dev is HSTS-preloaded).
+- [x] Placeholders filled: host (Cloudflare) in PRIVACY.md, live link in README. Branch `docs/launch-links`.
+- [x] Live site tested: user on phone (works very well), Claude on desktop browser
 
-Next step: Phase 5 step 1, choose host.
+Next step: merge + push `docs/launch-links`, then Phase 5 done check and start Phase 6 (after launch).

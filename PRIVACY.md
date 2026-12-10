@@ -18,7 +18,7 @@ Trip Splitter is a free hobby app. It is built so that **we never receive your d
 
 ## Hosting
 
-The website files are served by a hosting provider: _[added at launch]_. Like every web host, it may keep standard technical logs (such as IP addresses and the time of a visit) to run the service securely. See the provider's own privacy policy.
+The website files are served by **Cloudflare** (Cloudflare Workers). Like every web host, Cloudflare may keep standard technical logs (such as IP addresses and the time of a visit) to run and protect the service. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
 
 ## Deleting your data
 
